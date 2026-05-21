@@ -17,7 +17,7 @@ static void	parsing_error_1(int idx)
 			"missing/wrong map instructions.", 2);
 	if (idx == 7)
 		ft_putstr_fd("<final_check_for_errors> Parsing colours : "
-			": empty value, something went wrong in parsing.", 2);
+			"empty value, something went wrong in parsing.", 2);
 }
 
 int	parsing_error_hub(int idx, char *message)
