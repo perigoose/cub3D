@@ -1,7 +1,17 @@
+# Build
 cub3D
+obj/
 
+# Config
+compile_commands.json
+.cache
 .DS_store
 .vscode
 
-compile_commands.json
-.cache
+# libmlx
+libmlx.*
+*.o
+*.abi.json
+*.swiftsourceinfo
+*.swiftdoc
+*.swiftmodule

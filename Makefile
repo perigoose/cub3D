@@ -1,6 +1,6 @@
-#####################
-##    VARIABLES    ##
-#####################
+#################
+##    CUB3D    ##
+#################
 
 # Binary
 NAME := cub3D
@@ -15,35 +15,46 @@ endif
 # Directories
 SRC_DIR := src
 OBJ_DIR := obj
-LIBFT_DIR := libft
 
-# Minilibx directory (depends on platform)
-OS := $(shell uname -s)
-ifeq ($(OS),Linux)
-    MLX_DIR := minilibx-linux
-else ifeq ($(OS),Darwin)
-    MLX_DIR := minilibx-macos
-else
-    $(error Unsupported OS: $(OS))
-endif
-
-# Sources
 # TODO: Update before submission
+# Sources
 SRCS := $(shell find $(SRC_DIR) -type f -name '*.c')
 
 # Build artifacts
 OBJS := $(SRCS:$(SRC_DIR)/%.c=$(OBJ_DIR)/%.o)
 DEPS := $(OBJS:%.o=%.d)
 
-# External libraries
-LIBFT := $(LIBFT_DIR)/libft.a
-MLX := $(MLX_DIR)/libmlx.a
+#####################
+##    LIBRARIES    ##
+#####################
 
-# Build flags
+# libft
+LIBFT_DIR := libft
+LIBFT := $(LIBFT_DIR)/libft.a
+
+# minilibx directory (platform-dependent)
+OS := $(shell uname -s)
+ifeq ($(OS),Linux)
+	MLX_DIR := minilibx-linux
+	MLX := $(MLX_DIR)/libmlx.a
+	MLX_LIBS := -lmlx -lXext -lX11 -lm -lz
+	MLX_POSTBUILD := :
+else ifeq ($(OS),Darwin)
+	MLX_DIR := minilibx-macos
+	MLX := $(MLX_DIR)/libmlx.dylib
+	MLX_LIBS := -lmlx -lz -Wl,-rpath,@executable_path/$(MLX_DIR)
+	MLX_POSTBUILD := install_name_tool -id @rpath/libmlx.dylib $(MLX)
+else
+    $(error Unsupported OS: $(OS))
+endif
+
+#######################
+##    BUILD FLAGS    ##
+#######################
+
 INCLUDES := -Iinclude -I$(LIBFT_DIR)/include -I$(MLX_DIR)
 LDFLAGS := -L$(LIBFT_DIR) -L$(MLX_DIR)
-LIBS := -lft -lmlx -lXext -lX11 -lm
-
+LIBS := -lft $(MLX_LIBS)
 
 #################
 ##    RULES    ##
@@ -65,7 +76,8 @@ $(LIBFT):
 
 $(MLX):
 	@printf "\033[1;33mMake minilibx\033[m\n"
-	$(MAKE) -C $(MLX_DIR)
+	$(MAKE) -C $(MLX_DIR) --silent
+	$(MLX_POSTBUILD)
 
 debug:
 	@printf "\033[1;7;36m-> [DEBUG MODE] <-\033[m\n"
