@@ -1,0 +1,62 @@
+#ifndef CUB3D_H
+# define CUB3D_H
+
+/* ***************** */
+/*     LIBRARIES     */
+/* ***************** */
+
+# include "libft.h"
+# include <fcntl.h>
+# include <stdio.h>
+# include <stdlib.h>
+# include <unistd.h>
+
+/* *************** */
+/*     STRUCTS     */
+/* *************** */
+
+typedef struct s_parse_colors
+{
+	char	*temp[1];
+	int		fd;
+	int		counterf;
+	int		counterc;
+}	t_parse_colours;
+
+typedef struct s_cub
+{
+	char	*no_texture;
+	char	*so_texture;
+	char	*we_texture;
+	char	*ea_texture;
+	// char	**map;
+	int		ceiling_color[3];	//R,G,B
+	int		floor_color[3];
+}	t_cub;
+
+/* ***************************** */
+/*     FUNCTION DECLARATIONS     */
+/* ***************************** */
+
+/* *********** */
+/*     ???     */
+/* *********** */
+
+int	check_filename(char *s);
+int	check_file_validity(char *s);
+
+/* *************** */
+/*     parsing     */
+/* *************** */
+
+int	parsing_file(t_cub *map, char *av);
+int	file_name_and_validity_check(int ac, char **av);
+int	parse_direction_textures(t_cub *map, char *av, int fd);
+int	parse_colors(t_cub *map, char *av, int fd, t_parse_colours *p);
+int	check_filename(char *s);
+int	check_file_validity(char *s);
+
+int		parsing_error_hub(int idx, char *message);
+void	free_cub_struct(t_cub *map);
+
+#endif

@@ -1,0 +1,94 @@
+#####################
+##    VARIABLES    ##
+#####################
+
+# Binary
+NAME := cub3D
+
+# Toolchain
+CC := cc
+CFLAGS := -Wall -Wextra -Werror
+ifdef DEBUG
+	CFLAGS += -g
+endif
+
+# Directories
+SRC_DIR := src
+OBJ_DIR := obj
+LIBFT_DIR := libft
+
+# Minilibx directory (depends on platform)
+OS := $(shell uname -s)
+ifeq ($(OS),Linux)
+    MLX_DIR := minilibx-linux
+else ifeq ($(OS),Darwin)
+    MLX_DIR := minilibx-macos
+else
+    $(error Unsupported OS: $(OS))
+endif
+
+# Sources
+# TODO: Update before submission
+SRCS := $(shell find $(SRC_DIR) -type f -name '*.c')
+
+# Build artifacts
+OBJS := $(SRCS:$(SRC_DIR)/%.c=$(OBJ_DIR)/%.o)
+DEPS := $(OBJS:%.o=%.d)
+
+# External libraries
+LIBFT := $(LIBFT_DIR)/libft.a
+MLX := $(MLX_DIR)/libmlx.a
+
+# Build flags
+INCLUDES := -Iinclude -I$(LIBFT_DIR)/include -I$(MLX_DIR)
+LDFLAGS := -L$(LIBFT_DIR) -L$(MLX_DIR)
+LIBS := -lft -lmlx -lXext -lX11 -lm
+
+
+#################
+##    RULES    ##
+#################
+
+all: $(NAME)
+
+$(NAME): $(LIBFT) $(MLX) $(OBJS)
+	@printf "\033[1;32m[LINKING] Build %s binary\033[m\n" "$@"
+	$(CC) $(CFLAGS) $(OBJS) $(LDFLAGS) $(LIBS) -o $@
+
+$(OBJ_DIR)/%.o: $(SRC_DIR)/%.c
+	@mkdir -p $(dir $@)
+	$(CC) $(CFLAGS) $(INCLUDES) -MMD -MP -c $< -o $@
+
+$(LIBFT):
+	@printf "\033[1;33mMake libft:\033[m\n"
+	$(MAKE) -C $(LIBFT_DIR) $(if $(DEBUG),DEBUG=1) --silent
+
+$(MLX):
+	@printf "\033[1;33mMake minilibx\033[m\n"
+	$(MAKE) -C $(MLX_DIR)
+
+debug:
+	@printf "\033[1;7;36m-> [DEBUG MODE] <-\033[m\n"
+	$(MAKE) DEBUG=1
+
+clean:
+	@printf "\033[1;31mclean\033[m\n"
+	$(RM) -r $(OBJ_DIR)
+	@printf "\033[1;33mclean libft\033[m\n"
+	$(MAKE) -C $(LIBFT_DIR) clean --silent
+	@printf "\033[1;33mclean minilibx\033[m\n"
+	$(MAKE) -C $(MLX_DIR) clean --silent
+
+fclean: clean
+	@printf "\033[1;31mfclean\033[m\n"
+	$(RM) -r $(NAME)
+	@printf "\033[1;33mfclean libft\033[m\n"
+	$(MAKE) -C $(LIBFT_DIR) fclean --silent
+
+re: fclean all
+
+redebug: fclean debug
+
+-include $(DEPS)
+
+.PHONY:	all debug clean fclean re redebug $(LIBFT)

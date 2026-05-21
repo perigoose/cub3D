@@ -1,0 +1,89 @@
+#include "cub3d.h"
+
+static int	final_check_for_errors(t_cub *map, t_parse_colours *p)
+{
+	if (p->counterf == 0 || p->counterc == 0)
+		return (parsing_error_hub(3, NULL), 6);
+	if (!map->floor_color[0] || !map->floor_color[1] || !map->floor_color[2]
+		|| !map->ceiling_color[0] || !map->ceiling_color[1]
+		|| !map->ceiling_color[2])
+		return (parsing_error_hub(7, NULL), 0);
+	if (map->floor_color[0] == -1 || map->floor_color[1] == -1
+		|| map->floor_color[2] == -1 || map->ceiling_color[0] == -1
+		|| map->ceiling_color[1] == -1 || map->ceiling_color[2] == -1)
+		return (parsing_error_hub(7, NULL), 0);
+	return (1);
+}
+
+static int	*parse_string_to_ints(char *temp)
+{
+	int	i;
+	int	y;
+	int	*result;
+
+	i = 0;
+	y = 0;
+	result = NULL;
+	while (temp[i] && y < 2)
+	{
+		while (temp[i] < '0' || temp[i] > '9')
+			i++;
+		while (temp[i] >= '0' && temp[i] <= '9')
+			result[y] = temp[i] - '0';
+		i++;
+		y++;
+	}
+	return (result);
+}
+
+static int	convert_str_to_int(char *temp, int *int_array)
+{
+	int		i;
+	char	*error_message1;
+	char	*error_message2;
+
+	error_message1 = "message to dev : problem in <convert_str_to_int>, "
+		"check 'parse_colors.c'-> all alocations of ints";
+	error_message2 = "Parsing colours : invalid color value, "
+		"not an int or out of range (0-255).";
+	i = 0;
+	int_array = parse_string_to_ints(temp);
+	while (int_array[i])
+	{
+		if (!int_array[i])
+			return (parsing_error_hub(0, error_message1), 0);
+		if (int_array[i] < 0 || int_array[i] > 255)
+			return (parsing_error_hub(0, error_message2), 0);
+		i++;
+	}
+	return (1);
+}
+
+int	parse_colors(t_cub *map, char *av, int fd, t_parse_colours *p)
+{
+	fd = open(av, O_RDONLY);
+	if (fd < 0)
+		return (0);
+	while (*p->temp)
+	{
+		*p->temp = get_next_line(fd);
+		if (!*p->temp)
+			break ;
+		if (ft_strncmp(*p->temp, "F ", 2) == 0 && p->counterf == 0)
+		{
+			if (!convert_str_to_int(*p->temp, map->floor_color))
+				return (close(fd), free(*p->temp), 0);
+			p->counterf = 1;
+		}
+		else if (ft_strncmp(*p->temp, "C ", 2) == 0 && p->counterc == 0)
+		{
+			if (!convert_str_to_int(*p->temp, map->ceiling_color))
+				return (close(fd), free(*p->temp), 0);
+			p->counterc = 1;
+		}
+		free(*p->temp);
+	}
+	if (!final_check_for_errors(map, p))
+		return (close(fd), 0);
+	return (close(fd), 1);
+}
