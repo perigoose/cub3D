@@ -27,9 +27,7 @@ int	check_file_validity(char *filename)
 		return (parsing_error_hub(3, NULL), 0);
 	red = read(fd, temp, 1);
 	if (red <= 0)
-	{
 		return (parsing_error_hub(4, NULL), 0);
-	}
 	close (fd);
 	return (1);
 }
