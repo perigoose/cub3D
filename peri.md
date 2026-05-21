@@ -1,3 +1,0 @@
-- [ ] Expliquer nouvelle structure projet
-- [ ] Infos sur rebase
-- [ ] Infos sur les pull request

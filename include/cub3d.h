@@ -11,6 +11,26 @@
 # include <stdlib.h>
 # include <unistd.h>
 
+/* ************** */
+/*     MACROS     */
+/* ************** */
+
+#ifdef __APPLE__
+# define KEY_ESC	53
+# define KEY_W		13
+# define KEY_A		0
+# define KEY_S		1
+# define KEY_D		2
+# elif __linux__
+# define KEY_ESC	65307
+# define KEY_W	119
+# define KEY_A	97
+# define KEY_S	115
+# define KEY_D	100
+# else
+#  error "Unsupported OS"
+# endif
+
 /* *************** */
 /*     STRUCTS     */
 /* *************** */
@@ -38,24 +58,18 @@ typedef struct s_cub
 /*     FUNCTION DECLARATIONS     */
 /* ***************************** */
 
-/* *********** */
-/*     ???     */
-/* *********** */
-
-int	check_filename(char *s);
-int	check_file_validity(char *s);
-
 /* *************** */
 /*     parsing     */
 /* *************** */
 
-int	parsing_file(t_cub *map, char *av);
-int	file_name_and_validity_check(int ac, char **av);
-int	parse_direction_textures(t_cub *map, char *av, int fd);
-int	parse_colors(t_cub *map, char *av, int fd, t_parse_colours *p);
-int	check_filename(char *s);
-int	check_file_validity(char *s);
-
+int		check_file_validity(char *s);
+int		check_filename(char *s);
+int		parsing_file(t_cub *map, char *av);
+int		file_name_and_validity_check(int ac, char **av);
+int		parse_direction_textures(t_cub *map, char *av, int fd);
+int		parse_colors(t_cub *map, char *av, int fd, t_parse_colours *p);
+int		check_filename(char *s);
+int		check_file_validity(char *s);
 int		parsing_error_hub(int idx, char *message);
 void	free_cub_struct(t_cub *map);
 
