@@ -1,0 +1,7 @@
+cub3D
+
+.DS_store
+.vscode
+
+compile_commands.json
+.cache
