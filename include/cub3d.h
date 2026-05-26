@@ -43,9 +43,9 @@
 #  error "Unsupported OS"
 # endif
 
-/* *************** */
-/*     STRUCTS     */
-/* *************** */
+/* ************************* */
+/*     STRUCTS (PARSING)     */
+/* ************************* */
 
 typedef struct s_parse_colors
 {
@@ -60,10 +60,32 @@ typedef struct s_cub
 	char	*so_texture;
 	char	*we_texture;
 	char	*ea_texture;
-	// char	**map;
+	char	**map;
 	int		ceiling_color[3];	//R,G,B
 	int		floor_color[3];
 }	t_cub;
+
+/* *************************** */
+/*     STRUCTS (RAYTRACER)     */
+/* *************************** */
+
+/* ****************** */
+/*     RAYCASTING     */
+/* ****************** */
+
+// Hardcoded for raycasting dev — to be replaced by parser output
+static int g_map[10][10] = {
+    {1,1,1,1,1,1,1,1,1,1},
+    {1,0,0,0,0,0,0,0,0,1},
+    {1,0,0,1,0,0,0,0,0,1},
+    {1,0,0,0,0,0,0,0,0,1},
+    {1,0,0,0,0,1,1,1,1,1},
+    {1,0,0,0,0,1,0,0,0,1},
+    {1,0,0,0,1,1,0,0,0,1},
+    {1,0,0,0,1,1,1,0,0,1},
+    {1,0,0,0,0,0,0,0,1,1},
+    {1,1,1,1,1,1,1,1,1,1},
+};
 
 /* ***************************** */
 /*     FUNCTION DECLARATIONS     */
