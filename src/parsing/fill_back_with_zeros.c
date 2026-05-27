@@ -1,33 +1,35 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   check_file_validity.c                              :+:      :+:    :+:   */
+/*   fill_back_with_zeros.c                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: csimonne <csimonne@student.s19.be>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/05/15 20:33:39 by csimonne          #+#    #+#             */
-/*   Updated: 2026/05/15 20:33:41 by csimonne         ###   ########.fr       */
+/*   Created: 2026/05/18 22:59:52 by csimonne          #+#    #+#             */
+/*   Updated: 2026/05/18 22:59:53 by csimonne         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "cub3d.h"
+#include "parsing.h"
 
-int	check_file_validity(char *filename)
+char **fill_back_with_zeros(char **map, int *pos, char player_direction)
 {
-	int		fd;
-	int		red;
-	char	temp[1];
+    int i;
+    int y;
 
-	if (!filename)
-		return (0);
-	fd = 0;
-	red = 0;
-	fd = open(filename, O_RDONLY);
-	if (fd < 0)
-		return (parsing_error_hub(3, NULL), 0);
-	red = read(fd, temp, 1);
-	if (red <= 0)
-		return (parsing_error_hub(4, NULL), 0);
-	close (fd);
-	return (1);
+    i = 0;
+    y = 0;
+    while (map[i])
+    {
+        while (map[i][y])
+        {
+            if (map[i][y] == 'X')
+                map[i][y] = '0';
+            y++;
+        }
+        y = 0;
+        i++;
+    }
+    map[pos[0]][pos[1]] = player_direction;
+    return (map);
 }
