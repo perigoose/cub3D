@@ -1,34 +1,29 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   free_cub_struct.c                                  :+:      :+:    :+:   */
+/*   hub_parse_file.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: csimonne <csimonne@student.s19.be>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/18 22:59:52 by csimonne          #+#    #+#             */
-/*   Updated: 2026/05/18 22:59:53 by csimonne         ###   ########.fr       */
+/*   Updated: 2026/05/28 11:56:14 by lrussier         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "cub3d.h"
+#include "parsing.h"
 
-void	free_cub_struct(t_cub *map)
+int	parse_file(t_cub *map_data, char *av)
 {
-	// int	i;
-	//
-	// i = 0;
-	if (map->no_texture)
-		free(map->no_texture);
-	if (map->so_texture)
-		free(map->so_texture);
-	if (map->we_texture)
-		free(map->we_texture);
-	if (map->ea_texture)
-		free(map->ea_texture);
-	// if (map->map)
-	// {
-	// 	while (map->map[i])
-	// 		free(map->map[i++]);
-	// 	free(map->map);
-	// }
+	if (!parse_textures(map_data, av, -1, NULL))
+		return (0);
+	if (!parse_colors(map_data, av, -1))
+		return (0);
+	if (!parse_map(map_data, av, count_lines(av)))
+		return (0);
+	if (!verify_map(map_data->map))
+		return (0);
+	// int i = 0;
+	// while (map_data->map[i])
+	// 	ft_printf("%s\n", map_data->map[i++]);
+	return (1);
 }

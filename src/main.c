@@ -11,22 +11,32 @@
 /* ************************************************************************** */
 
 #include "cub3d.h"
+#include <stdio.h>
 
 int	main(int ac, char **av)
 {
-	t_cub	map;
+	t_cub	map_data;
+	int		i;
 
-	ft_bzero(&map, sizeof(t_cub));
+	ft_bzero(&map_data, sizeof(t_cub));
+	ft_memset(map_data.floor_color, -1, sizeof(int) * 3);
+	ft_memset(map_data.ceiling_color, -1, sizeof(int) * 3);
 	if (file_name_and_validity_check(ac, av))
 		return (1);
-	if (!parsing_file(&map, av[1]))
-		return (free_cub_struct(&map), 1);
-	printf("NO : %s\nSO : %s\nWE : %s\nEA : %s\n",
-		map.no_texture, map.so_texture,
-		map.we_texture, map.ea_texture);
-	printf("Floor : %d, %d, %d\nCeiling : %d, %d, %d\n",
-		map.floor_color[0], map.floor_color[1], map.floor_color[2],
-		map.ceiling_color[0], map.ceiling_color[1], map.ceiling_color[2]);
-	free_cub_struct(&map);
+	if (!parse_file(&map_data, av[1]))
+		return (free_cub_struct(&map_data), 1);
+	i = 0;
+	while (map_data.map[i])
+		ft_printf("%s", map_data.map[i++]);
+	ft_printf("\n");
+	free_cub_struct(&map_data);
 	return (0);
 }
+
+// ft_printf("NO : %s\nSO : %s\nWE : %s\nEA : %s\n",
+// 	map_data.no_texture, map_data.so_texture,
+// 	map_data.we_texture, map_data.ea_texture);
+// ft_printf("Floor : %d, %d, %d\nCeiling : %d, %d, %d\n",
+// 	map_data.floor_color[0], map_data.floor_color[1],
+// 	map_data.floor_color[2], map_data.ceiling_color[0],
+// 	map_data.ceiling_color[1], map_data.ceiling_color[2]);

@@ -1,33 +1,23 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   check_file_validity.c                              :+:      :+:    :+:   */
+/*   free.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: csimonne <csimonne@student.s19.be>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/05/15 20:33:39 by csimonne          #+#    #+#             */
-/*   Updated: 2026/05/15 20:33:41 by csimonne         ###   ########.fr       */
+/*   Created: 2026/05/18 22:59:52 by csimonne          #+#    #+#             */
+/*   Updated: 2026/05/27 20:45:08 by lrussier         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
 
-int	check_file_validity(char *filename)
+void	free_cub_struct(t_cub *map)
 {
-	int		fd;
-	int		red;
-	char	temp[1];
-
-	if (!filename)
-		return (0);
-	fd = 0;
-	red = 0;
-	fd = open(filename, O_RDONLY);
-	if (fd < 0)
-		return (parsing_error_hub(3, NULL), 0);
-	red = read(fd, temp, 1);
-	if (red <= 0)
-		return (parsing_error_hub(4, NULL), 0);
-	close (fd);
-	return (1);
+	free(map->no_texture);
+	free(map->so_texture);
+	free(map->we_texture);
+	free(map->ea_texture);
+	ft_arrfree(map->map);
+	ft_bzero(map, sizeof(t_cub));
 }
