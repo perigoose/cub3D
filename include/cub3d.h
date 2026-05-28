@@ -35,20 +35,13 @@
 /*     STRUCTS     */
 /* *************** */
 
-typedef struct s_parse_colors
-{
-	char	*temp;
-	int		counterf;
-	int		counterc;
-}	t_parse_colours;
-
 typedef struct s_cub
 {
 	char	*no_texture;
 	char	*so_texture;
 	char	*we_texture;
 	char	*ea_texture;
-	// char	**map;
+	char	**map;
 	int		ceiling_color[3];	//R,G,B
 	int		floor_color[3];
 }	t_cub;
@@ -61,30 +54,18 @@ typedef struct s_cub
 /*     parsing     */
 /* *************** */
 
-// check_file_validity.c
-int		check_file_validity(char *s);
-
-// check_filename.c
-int		check_filename(char *s);
-
-// hub_file_name_and_validity.c
+//file_name_and_validity.c
 int		file_name_and_validity_check(int ac, char **av);
 
-// hub_parsing_file.c
-int		parsing_file(t_cub *map, char *av);
-
-// parse_colors.c
-int		parse_colors(t_cub *map, char *av, int fd);
-
-// parse_directions.c
-int		parse_direction_textures(t_cub *map, char *av, int fd);
+//hub_parse_file.c
+int		parse_file(t_cub *map, char *av);
 
 /* ************* */
 /*     utils     */
 /* ************* */
 
 // errors.c
-int		parsing_error_hub(int idx, char *message);
+int		err_hub(int idx, char *message);
 
 // free_cub_struct.c
 void	free_cub_struct(t_cub *map);

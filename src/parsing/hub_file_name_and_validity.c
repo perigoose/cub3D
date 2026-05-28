@@ -1,12 +1,32 @@
-#include "cub3d.h"
+#include "parsing.h"
+
+static int	check_file_validity(char *filename)
+{
+	int		fd;
+	int		ret;
+	char	temp[1];
+
+	if (!filename)
+		return (0);
+	fd = 0;
+	ret = 0;
+	fd = open(filename, O_RDONLY);
+	if (fd < 0)
+		return (err_hub(3, NULL), 0);
+	ret = read(fd, temp, 1);
+	if (ret <= 0)
+		return (err_hub(4, NULL), 0);
+	close (fd);
+	return (1);
+}
 
 int	file_name_and_validity_check(int ac, char **av)
 {
 	if (ac != 2)
-		return (parsing_error_hub(1, NULL), 1);
+		return (err_hub(1, NULL), 1);
 	if (!check_filename(av[1]))
-		return (parsing_error_hub(2, NULL), 1);
+		return (1);
 	if (!check_file_validity(av[1]))
-		return (parsing_error_hub(3, NULL), 1);
+		return (1);
 	return (0);
 }

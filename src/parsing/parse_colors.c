@@ -1,21 +1,17 @@
-#include "cub3d.h"
+#include "parsing.h"
 
-static int	final_check_for_errors(t_cub *map, t_parse_colours *p)
+static int	final_check_for_errors(t_cub *map_d, t_parse_colors *p)
 {
 	if (p->counterf == 0 || p->counterc == 0)
-		return (parsing_error_hub(3, NULL), 6);
-	if (!map->floor_color[0] || !map->floor_color[1] || !map->floor_color[2]
-		|| !map->ceiling_color[0] || !map->ceiling_color[1]
-		|| !map->ceiling_color[2])
-		return (parsing_error_hub(7, NULL), 0);
-	if (map->floor_color[0] == -1 || map->floor_color[1] == -1
-		|| map->floor_color[2] == -1 || map->ceiling_color[0] == -1
-		|| map->ceiling_color[1] == -1 || map->ceiling_color[2] == -1)
-		return (parsing_error_hub(7, NULL), 0);
+		return (err_hub(3, NULL), 0);
+	if (map_d->floor_color[0] == -1 || map_d->floor_color[1] == -1
+		|| map_d->floor_color[2] == -1 || map_d->ceiling_color[0] == -1
+		|| map_d->ceiling_color[1] == -1 || map_d->ceiling_color[2] == -1)
+		return (err_hub(7, NULL), 0);
 	return (1);
 }
 
-static void	parse_string_to_ints(char *temp, int *result)
+static int	parse_string_to_ints(char *temp, int *result)
 {
 	int	i;
 	int	y;
@@ -25,7 +21,11 @@ static void	parse_string_to_ints(char *temp, int *result)
 	while (temp[i] && y < 3)
 	{
 		while (temp[i] && (temp[i] < '0' || temp[i] > '9'))
+		{
+			if (temp[i] == '-')
+				return (err_hub(16, "in " __FILE__ " "), 0);
 			i++;
+		}
 		if (!temp[i])
 			break ;
 		result[y] = 0;
@@ -36,66 +36,69 @@ static void	parse_string_to_ints(char *temp, int *result)
 		}
 		y++;
 	}
+	return (1);
 }
 
-static int	convert_str_to_int(char *temp, int *x_colour)
+static int	convert_str_to_int(char *temp, int *x_color)
 {
 	int		i;
-	char	*error_message1;
-	char	*error_message2;
+	char	*error_msg;
 
-	error_message1 = "message to dev : problem in <convert_str_to_int>, "
-		"check 'parse_colors.c'-> all alocations of ints\n";
-	error_message2 = "Parsing colours : invalid color value, "
-		"not an int or out of range (0-255).\n";
+	error_msg = "in " __FILE__ " "
+		"<convert_str_to_int>: invalid color value, "
+		"not an int or out of range (0-255).";
 	i = 0;
-	parse_string_to_ints(temp, x_colour);
+	if (!parse_string_to_ints(temp, x_color))
+		return (0);
 	while (i < 3)
 	{
-		if (!x_colour[i])
-			return (parsing_error_hub(0, error_message1), 0);
-		if (x_colour[i] < 0 || x_colour[i] > 255)
-			return (parsing_error_hub(0, error_message2), 0);
+		if (x_color[i] < 0 || x_color[i] > 255)
+			return (err_hub(0, error_msg), 0);
 		i++;
 	}
 	return (1);
 }
 
-static int	floor_or_ceiling(t_parse_colours *p, t_cub *map, int fd)
+static int	floor_or_ceiling(t_parse_colors *p, t_cub *map_d)
 {
 	if (ft_strncmp(p->temp, "F ", 2) == 0 && p->counterf == 0)
 	{
-		if (!convert_str_to_int(p->temp, map->floor_color))
-			return (close(fd), free(p->temp), 0);
+		if (!convert_str_to_int(p->temp, map_d->floor_color))
+			return (0);
 		p->counterf = 1;
 	}
 	else if (ft_strncmp(p->temp, "C ", 2) == 0 && p->counterc == 0)
 	{
-		if (!convert_str_to_int(p->temp, map->ceiling_color))
-			return (close(fd), free(p->temp), 0);
+		if (!convert_str_to_int(p->temp, map_d->ceiling_color))
+			return (0);
 		p->counterc = 1;
 	}
 	return (1);
 }
 
-int	parse_colors(t_cub *map, char *av, int fd)
+int	parse_colors(t_cub *map_d, char *av, int fd)
 {
-	t_parse_colours	p;
+	t_parse_colors	p;
 
-	ft_bzero(&p, sizeof(t_parse_colours));
+	ft_bzero(&p, sizeof(t_parse_colors));
 	fd = open(av, O_RDONLY);
 	if (fd < 0)
-		return (0);
+		return (err_hub(0, "in " __FILE__ ",'open' failed."), 0);
 	while (1)
 	{
 		p.temp = get_next_line(fd);
 		if (!p.temp)
 			break ;
-		if (!floor_or_ceiling(&p, map, fd))
-			return (close(fd), free(p.temp), 0);
+		if (!floor_or_ceiling(&p, map_d))
+		{
+			free(p.temp);
+			get_next_line(-1);
+			close(fd);
+			return (0);
+		}
 		free(p.temp);
 	}
-	if (!final_check_for_errors(map, &p))
+	if (!final_check_for_errors(map_d, &p))
 		return (close(fd), 0);
 	return (close(fd), 1);
 }
