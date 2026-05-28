@@ -17,7 +17,7 @@
 /*     LIBRARIES     */
 /* ***************** */
 
-# include "../libft/include/libft.h"
+# include "libft.h"
 # include <fcntl.h>
 # include <stdio.h>
 # include <stdlib.h>
@@ -46,7 +46,7 @@
 /* *************** */
 /*     STRUCTS     */
 /* *************** */
-\
+
 typedef struct s_cub
 {
 	char	*no_texture;
@@ -66,11 +66,11 @@ typedef struct s_cub
 /*     parsing     */
 /* *************** */
 
-//file_name_and_validity.c 
-int	file_name_and_validity_check(int ac, char **av);
+//file_name_and_validity.c
+int		file_name_and_validity_check(int ac, char **av);
 
 //hub_parse_file.c
-int	parse_file(t_cub *map, char *av);
+int		parse_file(t_cub *map, char *av);
 
 /* ************* */
 /*     utils     */
@@ -81,8 +81,5 @@ int		err_hub(int idx, char *message);
 
 // free_cub_struct.c
 void	free_cub_struct(t_cub *map);
-
-// flush_gnl.c
-int	    flush_gnl(int fd);
 
 #endif

@@ -16,25 +16,27 @@
 int	main(int ac, char **av)
 {
 	t_cub	map_data;
+	int		i;
 
 	ft_bzero(&map_data, sizeof(t_cub));
+	ft_memset(map_data.floor_color, -1, sizeof(int) * 3);
+	ft_memset(map_data.ceiling_color, -1, sizeof(int) * 3);
 	if (file_name_and_validity_check(ac, av))
 		return (1);
 	if (!parse_file(&map_data, av[1]))
 		return (free_cub_struct(&map_data), 1);
-
-	for (int i = 0; map_data.map[i]; i++)
-		printf("%s", map_data.map[i]);
+	i = 0;
+	while (map_data.map[i])
+		ft_printf("%s", map_data.map[i++]);
+	ft_printf("\n");
 	free_cub_struct(&map_data);
 	return (0);
 }
 
-/* 
-
-	printf("NO : %s\nSO : %s\nWE : %s\nEA : %s\n"
-		, map_data.no_texture, map_data.so_texture,
-		map_data.we_texture, map_data.ea_texture);
-	printf("Floor : %d, %d, %d\nCeiling : %d, %d, %d\n"
-		, map_data.floor_color[0], map_data.floor_color[1], map_data.floor_color[2]
-		, map_data.ceiling_color[0], map_data.ceiling_color[1], map_data.ceiling_color[2]);
-*/
+// ft_printf("NO : %s\nSO : %s\nWE : %s\nEA : %s\n",
+// 	map_data.no_texture, map_data.so_texture,
+// 	map_data.we_texture, map_data.ea_texture);
+// ft_printf("Floor : %d, %d, %d\nCeiling : %d, %d, %d\n",
+// 	map_data.floor_color[0], map_data.floor_color[1],
+// 	map_data.floor_color[2], map_data.ceiling_color[0],
+// 	map_data.ceiling_color[1], map_data.ceiling_color[2]);
