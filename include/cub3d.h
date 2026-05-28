@@ -18,6 +18,7 @@
 /* ***************** */
 
 # include "libft.h"
+# include "mlx.h"
 # include <fcntl.h>
 # include <stdio.h>
 # include <stdlib.h>
@@ -35,10 +36,10 @@
 #  define KEY_D		2
 # elif __linux__
 #  define KEY_ESC	65307
-#  define KEY_W	119
-#  define KEY_A	97
-#  define KEY_S	115
-#  define KEY_D	100
+#  define KEY_W		119
+#  define KEY_A		97
+#  define KEY_S		115
+#  define KEY_D		100
 # else
 #  error "Unsupported OS"
 # endif

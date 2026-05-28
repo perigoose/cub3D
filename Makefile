@@ -54,7 +54,7 @@ endif
 
 INCLUDES := -Iinclude -I$(LIBFT_DIR)/include -I$(MLX_DIR)
 LDFLAGS := -L$(LIBFT_DIR) -L$(MLX_DIR)
-LIBS := -lft $(MLX_LIBS)
+LDLIBS := -lft $(MLX_LIBS)
 
 #################
 ##    RULES    ##
@@ -64,14 +64,14 @@ all: $(NAME)
 
 $(NAME): $(LIBFT) $(MLX) $(OBJS)
 	@printf "\033[1;32m[LINKING] Build %s binary\033[m\n" "$@"
-	$(CC) $(CFLAGS) $(OBJS) $(LDFLAGS) $(LIBS) -o $@
+	$(CC) $(CFLAGS) $(OBJS) $(LDFLAGS) $(LDLIBS) -o $@
 
 $(OBJ_DIR)/%.o: $(SRC_DIR)/%.c
 	@mkdir -p $(dir $@)
 	$(CC) $(CFLAGS) $(INCLUDES) -MMD -MP -c $< -o $@
 
 $(LIBFT):
-	@printf "\033[1;33mMake libft:\033[m\n"
+	@printf "\033[1;33mMake libft\033[m\n"
 	$(MAKE) -C $(LIBFT_DIR) $(if $(DEBUG),DEBUG=1) --silent
 
 $(MLX):
