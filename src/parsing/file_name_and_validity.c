@@ -55,7 +55,7 @@ static int	check_filename(char *s)
 static int	check_file_validity(char *filename)
 {
 	int		fd;
-	int		ret;
+	ssize_t	ret;
 	char	temp[1];
 
 	if (!filename)
@@ -75,7 +75,7 @@ static int	check_file_validity(char *filename)
 int	file_name_and_validity_check(int ac, char **av)
 {
 	if (ac != 2)
-		return (err_hub(1, NULL), 1);
+		return (err_hub(1, NULL));
 	if (!check_filename(av[1]))
 		return (1);
 	if (!check_file_validity(av[1]))

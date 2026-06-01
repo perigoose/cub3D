@@ -23,7 +23,7 @@ static int	final_check_for_errors(t_cub *map_d, t_parse_colors *p)
 	return (1);
 }
 
-static int	parse_string_to_ints(char *temp, int *result)
+static int	parse_string_to_ints(const char *temp, int *result)
 {
 	int	i;
 	int	y;
@@ -43,7 +43,7 @@ static int	parse_string_to_ints(char *temp, int *result)
 		result[y] = 0;
 		while (temp[i] >= '0' && temp[i] <= '9')
 		{
-			result[y] = result[y] * 10 + (temp[i] - '0');
+			result[y] = result[y] * 10 + temp[i] - '0';
 			i++;
 		}
 		y++;

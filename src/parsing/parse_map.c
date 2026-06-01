@@ -12,9 +12,9 @@
 
 #include "parsing.h"
 
-static int	look_for_valid_lines(char *line)
+static int	look_for_valid_lines(const char *line)
 {
-	int	i;	
+	int	i;
 
 	i = 0;
 	if (line[0] == '\n')

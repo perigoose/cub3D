@@ -12,7 +12,7 @@
 
 #include "cub3d.h"
 
-static int	parsing_error_1(int idx)
+static void	parsing_error_1(int idx)
 {
 	if (idx == 1)
 		ft_putendl_fd("Usage: ./cub3D <path_to_map.cub>", 2);
@@ -32,10 +32,9 @@ static int	parsing_error_1(int idx)
 			"missing/wrong map instructions.", 2);
 	if (idx == 8)
 		ft_putendl_fd("Invalid map : player position is invalid.", 2);
-	return (1);
 }
 
-static int	parsing_error_2(int idx, char *message)
+static void	parsing_error_2(int idx, char *message)
 {
 	ft_putendl_fd(message, 2);
 	if (idx == 10)
@@ -54,21 +53,20 @@ static int	parsing_error_2(int idx, char *message)
 			"or map is not closed.", 2);
 	if (idx == 16)
 		ft_putendl_fd(": colors > negative value not allowed.", 2);
-	return (1);
 }
 
 int	err_hub(int idx, char *message)
 {
 	ft_putendl_fd("Error", 2);
 	if (idx == 0)
-		return (ft_putendl_fd(message, 1), 1);
+		ft_putendl_fd(message, 1);
 	else if (idx >= 1 && idx <= 8)
-		return (parsing_error_1(idx));
+		parsing_error_1(idx);
 	else if (idx >= 10 && idx <= 20)
-		return (parsing_error_2(idx, message));
+		parsing_error_2(idx, message);
 	else
-		return (ft_putendl_fd ("message to dev : "
-				"IDX for ERRORS starts from <1> or <0 + message>, "
-				"or <10->20 + message>, check " __FILE__, 1), 1);
-	return (0);
+		ft_putendl_fd ("message to dev : "
+			"IDX for ERRORS starts from <1> or <0 + message>, "
+			"or <10->20 + message>, check " __FILE__, 1);
+	return (1);
 }
