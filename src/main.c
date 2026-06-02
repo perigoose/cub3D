@@ -16,7 +16,7 @@
 int	main(int ac, char **av)
 {
 	t_cub	map_data;
-	
+
 	ft_bzero(&map_data, sizeof(t_cub));
 	ft_memset(map_data.floor_color, -1, sizeof(int) * 3);
 	ft_memset(map_data.ceiling_color, -1, sizeof(int) * 3);
@@ -33,8 +33,6 @@ int	main(int ac, char **av)
 	// while (map_data.map[i])
 	// 	ft_printf("%s", map_data.map[i++]);
 	// ft_printf("\n");
-
-
 	// ft_printf("NO : %s\nSO : %s\nWE : %s\nEA : %s\n",
 // 	map_data.no_texture, map_data.so_texture,
 // 	map_data.we_texture, map_data.ea_texture);
