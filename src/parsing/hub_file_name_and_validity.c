@@ -6,7 +6,7 @@
 /*   By: csimonne <csimonne@student.s19.be>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/15 20:33:39 by csimonne          #+#    #+#             */
-/*   Updated: 2026/05/15 20:33:41 by csimonne         ###   ########.fr       */
+/*   Updated: 2026/05/28 11:56:10 by lrussier         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,21 +15,19 @@
 static int	check_file_validity(char *filename)
 {
 	int		fd;
-	int		red;
+	int		ret;
 	char	temp[1];
 
 	if (!filename)
 		return (0);
 	fd = 0;
-	red = 0;
+	ret = 0;
 	fd = open(filename, O_RDONLY);
 	if (fd < 0)
 		return (err_hub(3, NULL), 0);
-	red = read(fd, temp, 1);
-	if (red <= 0)
-	{
+	ret = read(fd, temp, 1);
+	if (ret <= 0)
 		return (err_hub(4, NULL), 0);
-	}
 	close (fd);
 	return (1);
 }

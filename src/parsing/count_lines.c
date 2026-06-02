@@ -6,34 +6,29 @@
 /*   By: csimonne <csimonne@student.s19.be>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/18 22:59:52 by csimonne          #+#    #+#             */
-/*   Updated: 2026/05/18 22:59:53 by csimonne         ###   ########.fr       */
+/*   Updated: 2026/05/28 11:55:57 by lrussier         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "parsing.h"
 
-int count_lines(char *filename, int fd, int count, int i)
+int	count_lines(char *filename)
 {
-	char	*str;
+	char	*line;
+	int		fd;
+	int		cnt;
 
-    str = NULL;
-    fd = open(filename, O_RDONLY);
+	fd = open(filename, O_RDONLY);
+	cnt = 0;
 	if (fd < 0)
-		return (err_hub(11, "in <count_lines.c>"), 0);
-    while (1)
-    {
-		str = get_next_line(fd);
-        if (!str)
-            return (close(fd), (count));
-		while (str[i])
-		{
-			if (str[i] == '\n')
-		 	   count++;
-			i++;
-		}
-		if (str[i - 1] != '\n')
-			count++;
-		i = 0;
-		free(str);
+		return (err_hub(11, "in "__FILE__), 0);
+	line = get_next_line(fd);
+	while (line)
+	{
+		cnt++;
+		free(line);
+		line = get_next_line(fd);
 	}
+	close(fd);
+	return (cnt);
 }
