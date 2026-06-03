@@ -17,7 +17,6 @@
 /*     LIBRARIES     */
 /* ***************** */
 
-# include "../libft/include/libft.h"
 # include <fcntl.h>
 # include <stdio.h>
 # include <stdlib.h>
@@ -81,8 +80,5 @@ int		err_hub(int idx, char *message);
 
 // free_cub_struct.c
 void	free_cub_struct(t_cub *map);
-
-// flush_gnl.c
-int	    flush_gnl(int fd);
 
 #endif
