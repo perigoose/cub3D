@@ -12,7 +12,7 @@
 
 #include "parsing.h"
 
-char	**fill_back_with_zeros(char **map, int *pos, char player_direction)
+static char	**fill_back_with_zeros(char **map, int *pos, char player_direction)
 {
 	int	i;
 	int	y;
