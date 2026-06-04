@@ -25,16 +25,13 @@ static int	parsing_error_1(int idx)
 	if (idx == 5)
 		ft_putendl_fd("File : invalid file. filename must be <*.cub>.", 2);
 	if (idx == 6)
-		ft_putendl_fd("<final_check_for_errors> Parsing colors : "
+		ft_putendl_fd("<parse_textures> Parsing textures : "
 			"missing/wrong map instructions.", 2);
 	if (idx == 7)
-		ft_putendl_fd("<final_check_for_errors> Parsing colors : "
-			"empty value, something went wrong in parsing.", 2);
+		ft_putendl_fd("<parse_colors> Parsing colors : "
+			"missing/wrong map instructions.", 2);
 	if (idx == 8)
 		ft_putendl_fd("Invalid map : player position is invalid.", 2);
-	if (idx == 9)
-		ft_putendl_fd("BEWARE : Your map has some invalid characters. "
-			"This program will now try to open a truncated version !", 2);
 	return (1);
 }
 
@@ -50,8 +47,8 @@ static int	parsing_error_2(int idx, char *message)
 	if (idx == 13)
 		ft_putendl_fd(": file-> map is not valid.", 2);
 	if (idx == 14)
-		ft_putendl_fd(": Invalid map : must contain exactly 1 player "
-			"starting position (N, S, E or W).", 2);
+		ft_putendl_fd(": Map contains invalid character, "
+			"too many players, or no players.", 2);
 	if (idx == 15)
 		ft_putendl_fd(": character might be outside the map ,"
 			"or map is not closed.", 2);
@@ -65,7 +62,7 @@ int	err_hub(int idx, char *message)
 	ft_putendl_fd("Error", 2);
 	if (idx == 0)
 		return (ft_putendl_fd(message, 1), 1);
-	else if (idx >= 1 && idx <= 9)
+	else if (idx >= 1 && idx <= 8)
 		return (parsing_error_1(idx));
 	else if (idx >= 10 && idx <= 20)
 		return (parsing_error_2(idx, message));

@@ -15,7 +15,7 @@
 static int	final_check_for_errors(t_cub *map_d, t_parse_colors *p)
 {
 	if (p->counterf == 0 || p->counterc == 0)
-		return (err_hub(3, NULL), 0);
+		return (err_hub(7, NULL), 0);
 	if (map_d->floor_color[0] == -1 || map_d->floor_color[1] == -1
 		|| map_d->floor_color[2] == -1 || map_d->ceiling_color[0] == -1
 		|| map_d->ceiling_color[1] == -1 || map_d->ceiling_color[2] == -1)
