@@ -56,6 +56,9 @@ typedef struct s_cub
 	char	**map;
 	int		ceiling_color[3];	//R,G,B
 	int		floor_color[3];
+	int		player_pos[2];
+	char	player_nswe; // 0: North, 1: South, 2: West, 3: East
+	void 	*mlx;
 }	t_cub;
 
 /* ***************************** */

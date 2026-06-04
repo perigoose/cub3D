@@ -33,15 +33,15 @@ static int	count_lines(char *filename)
 	return (cnt);
 }
 
-int	parse_file(t_cub *map_data, char *av)
+int	parse_file(t_cub *cub, char *av)
 {
-	if (!parse_textures(map_data, av, -1, NULL))
+	if (!parse_textures(cub, av, -1, NULL))
 		return (0);
-	if (!parse_colors(map_data, av, -1))
+	if (!parse_colors(cub, av, -1))
 		return (0);
-	if (!parse_map(map_data, av, count_lines(av)))
+	if (!parse_map(cub, av, count_lines(av)))
 		return (0);
-	if (!verify_map(map_data->map))
+	if (!verify_map(cub))
 		return (0);
 	return (1);
 }

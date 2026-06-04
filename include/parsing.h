@@ -31,7 +31,7 @@ int	parse_file(t_cub *map_data, char *av);
 int	parse_colors(t_cub *map_d, char *av, int fd);
 int	parse_map(t_cub *map_d, char *filename, int n_lines);
 int	parse_textures(t_cub *map_d, char *av, int fd, char *temp);
-int	verify_map(char **map);
+int	verify_map(t_cub *cub);
 
 
 #endif

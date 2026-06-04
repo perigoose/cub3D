@@ -57,8 +57,6 @@ static char	**fill_in_valid_lines(char **m, char **new_m, int i, int nu_lines)
 	return (ft_arrfree(m), new_m);
 }
 
-// Fills the map with the lines from the file,
-// then calls reorganize to remove empty lines and free them.
 static int	fill_map(char *filename, char **map, int max_lines)
 {
 	int	i;

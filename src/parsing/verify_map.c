@@ -49,20 +49,20 @@ static int	map_is_closed(char **m, int i, int y)
 	return (1);
 }
 
-static int	find_player_position(char **map, int *pos, int *i, int in_map)
+static int	find_player_position(t_cub *cub, int *i, int in_map)
 {
-	while (map[++i[0]])
+	while (cub->map[++i[0]])
 	{
-		while (map[i[0]][++i[1]])
+		while (cub->map[i[0]][++i[1]])
 		{
-			if (map[i[0]][i[1]] == '1')
+			if (cub->map[i[0]][i[1]] == '1')
 				in_map = 1;
-			if ((map[i[0]][i[1]] == 'N' || map[i[0]][i[1]] == 'S'
-				|| map[i[0]][i[1]] == 'E' || map[i[0]][i[1]] == 'W')
+			if ((cub->map[i[0]][i[1]] == 'N' || cub->map[i[0]][i[1]] == 'S'
+				|| cub->map[i[0]][i[1]] == 'E' || cub->map[i[0]][i[1]] == 'W')
 				&& in_map == 1)
 			{
-				pos[0] = i[0];
-				pos[1] = i[1];
+				cub->player_pos[0] = i[0];
+				cub->player_pos[1] = i[1];
 				return (1);
 			}
 		}
@@ -72,51 +72,54 @@ static int	find_player_position(char **map, int *pos, int *i, int in_map)
 	return (err_hub(15, "in <player_position>"), 0);
 }
 
-static int	map_has_valid_players(char **map, int i, int y, int direction)
+static int	map_has_valid_players(t_cub *cub, int i, int y)
 {
-	while (map[i])
+	int	orientation;
+
+	orientation = 0;
+	while (cub->map[i])
 	{
-		if (map[i][0] == 'N' || map[i][0] == 'S'
-			|| map[i][0] == 'E' || map[i][0] == 'W')
+		if (cub->map[i][0] == 'N' || cub->map[i][0] == 'S'
+			|| cub->map[i][0] == 'E' || cub->map[i][0] == 'W')
 			return (err_hub(8, NULL));
-		while (map[i][y])
+		while (cub->map[i][y])
 		{
-			if (map[i][y] == 'N' || map[i][y] == 'S'
-				|| map[i][y] == 'E' || map[i][y] == 'W')
-				direction++;
+			if (cub->map[i][y] == 'N' || cub->map[i][y] == 'S'
+				|| cub->map[i][y] == 'E' || cub->map[i][y] == 'W')
+			{
+				orientation++;
+				cub->player_nswe = cub->map[i][y];
+			}
 			y++;
 		}
 		i++;
 		y = 0;
 	}
-	if (direction != 1)
+	if (orientation != 1)
 		return (err_hub(14, "in <map_has_valid_players> "), 0);
 	return (1);
 }
 
-int	verify_map(char **map)
+int	verify_map(t_cub *cub)
 {
 	int		i;
-	int		pos[2];
 	int		indexs[2];
-	char	player_position;
 
 	i = 0;
-	player_position = 0;
 	indexs[0] = -1;
 	indexs[1] = -1;
-	while (map[i])
+	while (cub->map[i])
 		i++;
 	if (i < 3)
 		return (err_hub(0, "in <verify_map> : map too small, "
 				" or invalid character detected"), 0);
-	if (!map_has_valid_players(map, 0, 0, 0))
+	if (!map_has_valid_players(cub, 0, 0))
 		return (0);
-	if (!find_player_position(map, pos, indexs, 0))
+	if (!find_player_position(cub, indexs, 0))
 		return (0);
-	player_position = map[pos[0]][pos[1]];
-	if (!map_is_closed(map, pos[0], pos[1]))
+	if (!map_is_closed(cub->map, cub->player_pos[0], cub->player_pos[1]))
 		return (err_hub(0, "in <verify_map> : Map is not closed"), 0);
-	map = fill_back_with_zeros(map, pos, player_position);
+	cub->map = fill_back_with_zeros(cub->map,
+			cub->player_pos, cub->player_nswe);
 	return (1);
 }
