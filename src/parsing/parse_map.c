@@ -21,37 +21,28 @@ static int	look_for_valid_lines(char *line)
 	return (1);
 }
 
-// Checks every line of the tab. if line is no valid map line, frees it. 
-// Then, sends the tab with the remaining valid lines 
-// TODO: To be reorganized at correct indexes in <reassemble_map>.
-static char	**fill_with_valid_lines(char **map, char **new_map, int i, int new_lines)
+static char	**fill_in_valid_lines(char **m, char **new_m, int i, int nu_lines)
 {
 	int	y;
 
 	y = 0;
-	while (map[i])
+	while (m[i] && i > 0 && look_for_valid_lines(m[i]))
 	{
-		if (i > 0 && look_for_valid_lines(map[i]))
-		{
-			new_lines++;
-			i--;
-		}
-		else
-			break ;
+		nu_lines++;
+		i--;
 	}
-	if (new_lines < 3)
-		return (ft_arrfree(map), err_hub(13, "in " __FILE__ " <fill_with_valid_lines>"), NULL);
-	new_map = malloc(sizeof (char *) * (new_lines + 1));
-	if (!new_map)
-		return (ft_arrfree(map), err_hub(10, "in " __FILE__ " <fill_with_valid_lines>"), NULL);
-	ft_bzero(new_map, sizeof (char *) * (new_lines + 1));
-	while (new_lines-- > 0)
+	if (m[i] && m[i][0] != '\n')
+		return (ft_arrfree(m), err_hub(14, "in <fill_in_valid_lines>"), NULL);
+	new_m = malloc(sizeof (char *) * (nu_lines + 1));
+	if (!new_m)
+		return (ft_arrfree(m), err_hub(10, "in <fill_in_valid_lines>"), NULL);
+	ft_bzero(new_m, sizeof (char *) * (nu_lines + 1));
+	while (nu_lines-- > 0)
 	{
-		new_map[y] = ft_strdup(map[i + 1]);
+		new_m[y++] = ft_strdup(m[i + 1]);
 		i++;
-		y++;
 	}
-	return (ft_arrfree(map), new_map);
+	return (ft_arrfree(m), new_m);
 }
 
 // Fills the map with the lines from the file,
@@ -74,7 +65,7 @@ static int	fill_map(char *filename, char **map, int max_lines)
 	}
 	get_next_line(-1);
 	if (i < max_lines)
-		return (close(fd), err_hub(12, "in " __FILE__ " <fill_map>"), 0);
+		return (close(fd), err_hub(12, "in <fill_map>"), 0);
 	return (close(fd), 1);
 }
 
@@ -86,7 +77,7 @@ int	parse_map(t_cub *map_d, char *filename, int n_lines)
 	ft_bzero(map_d->map, sizeof(char *) * (n_lines + 1));
 	if (!fill_map(filename, map_d->map, n_lines))
 		return (0);
-	map_d->map = fill_with_valid_lines(map_d->map, NULL, n_lines - 1, 0);
+	map_d->map = fill_in_valid_lines(map_d->map, NULL, n_lines - 1, 0);
 	if (!map_d->map)
 		return (0);
 	return (1);

@@ -25,6 +25,6 @@ int	parse_textures(t_cub *map_d, char *av, int fd, char *temp)
 	}
 	if (!map_d->no_texture
 		|| !map_d->so_texture || !map_d->we_texture || !map_d->ea_texture)
-		return (free(temp), close(fd), 0);
+		return (err_hub(6, NULL), free(temp), close(fd), 0);
 	return (close(fd), 1);
 }
