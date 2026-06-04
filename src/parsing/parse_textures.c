@@ -24,19 +24,19 @@ int	parse_textures(t_cub *map_d, char *av, int fd, char *temp)
 			break ;
 		if (read(fd, NULL, 0) < 0)
 			return (err_hub(12, __FILE__ " (read error)"), close(fd), 0);
-		if (ft_strncmp(temp, "NO ", 3) == 0 && !map_d->no_texture)
-			map_d->no_texture = temp;
-		else if (ft_strncmp(temp, "SO ", 3) == 0 && !map_d->so_texture)
-			map_d->so_texture = temp;
-		else if (ft_strncmp(temp, "WE ", 3) == 0 && !map_d->we_texture)
-			map_d->we_texture = temp;
-		else if (ft_strncmp(temp, "EA ", 3) == 0 && !map_d->ea_texture)
-			map_d->ea_texture = temp;
+		if (ft_strncmp(temp, "NO ", 3) == 0 && !map_d->tex_path[NO])
+			map_d->tex_path[NO] = temp;
+		else if (ft_strncmp(temp, "SO ", 3) == 0 && !map_d->tex_path[SO])
+			map_d->tex_path[SO] = temp;
+		else if (ft_strncmp(temp, "WE ", 3) == 0 && !map_d->tex_path[WE])
+			map_d->tex_path[WE] = temp;
+		else if (ft_strncmp(temp, "EA ", 3) == 0 && !map_d->tex_path[EA])
+			map_d->tex_path[EA] = temp;
 		else
 			free(temp);
 	}
-	if (!map_d->no_texture
-		|| !map_d->so_texture || !map_d->we_texture || !map_d->ea_texture)
-		return (err_hub(6, NULL), free(temp), close(fd), 0);
+	if (!map_d->tex_path[NO] || !map_d->tex_path[WE]
+		|| !map_d->tex_path[WE] || !map_d->tex_path[EA])
+		return (free(temp), close(fd), 0);
 	return (close(fd), 1);
 }

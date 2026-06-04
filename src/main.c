@@ -11,20 +11,23 @@
 /* ************************************************************************** */
 
 #include "cub3d.h"
+#include "libft.h"
 
 int	main(int argc, char **argv)
 {
-	t_cub	map_data;
+	t_cub	cub;
+	int		i;
 
-	ft_bzero(&map_data, sizeof(t_cub));
-	ft_memset(map_data.floor_color, -1, sizeof(int) * 3);
-	ft_memset(map_data.ceiling_color, -1, sizeof(int) * 3);
+	ft_bzero(&cub, sizeof(t_cub));
+	ft_memset(cub.floor_color, -1, sizeof(int) * 3);
+	ft_memset(cub.ceiling_color, -1, sizeof(int) * 3);
 	if (file_name_and_validity_check(argc, argv))
 		return (1);
-	if (!parse_file(&map_data, argv[1]))
-		return (free_cub_struct(&map_data), 1);
-	free_cub_struct(&map_data);
+	if (!parse_file(&cub, argv[1]))
+		return (free_cub(&cub), 1);
+	i = 0;
+	while (cub.map[i])
+		ft_printf("%s", cub.map[i++]);
+	game_run(&cub);
 	return (0);
 }
-
-

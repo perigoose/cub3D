@@ -16,7 +16,7 @@ endif
 SRC_DIR := src
 OBJ_DIR := obj
 
-# TODO: Update before submission
+# TODO: Update before evaluation
 # Sources
 SRCS := $(shell find $(SRC_DIR) -type f -name '*.c')
 

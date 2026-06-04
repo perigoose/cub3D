@@ -1,0 +1,42 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   game_init.c                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: lrussier <lrussier@student.42belgium.be>   +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/06/05 11:45:25 by lrussier          #+#    #+#             */
+/*   Updated: 2026/06/05 11:45:25 by lrussier         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "cub3d.h"
+
+static void	setup_hooks(t_cub *cub)
+{
+	mlx_hook(cub->win, EV_KEYDOWN, MASK_KEYDOWN, on_keydown, cub);
+	mlx_hook(cub->win, EV_DESTROY, 0, on_destroy, cub);
+	mlx_loop_hook(cub->mlx, render_frame, cub);
+}
+
+void	game_init(t_cub *cub)
+{
+	cub->mlx = mlx_init();
+	if (!cub->mlx)
+		game_close(cub, 1);
+	cub->win = mlx_new_window(cub->mlx, WIN_WIDTH, WIN_HEIGHT, "cub3D");
+	cub->frame.ptr = mlx_new_image(cub->mlx, WIN_WIDTH, WIN_HEIGHT);
+	if (!cub->win || !cub->frame.ptr)
+		game_close(cub, 1);
+	cub->frame.pixbuf = mlx_get_data_addr(cub->frame.ptr,
+			&cub->frame.bpp, &cub->frame.line_len, &cub->frame.endian);
+	if (!load_textures(cub))
+		game_close(cub, 1);
+}
+
+void	game_run(t_cub *cub)
+{
+	game_init(cub);
+	setup_hooks(cub);
+	mlx_loop(cub->mlx);
+}

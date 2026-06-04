@@ -4,6 +4,7 @@
 
 - [Minilibx tutorial](https://harm-smits.github.io/42docs/libs/minilibx)
 - [Manipulate MLX image](https://medium.com/@efinda/at-least-i-know-how-to-manipulate-an-mlx-image-%EF%B8%8F-c2a74ff7b0e5)
+- [MLX by Oceano](https://medium.com/@jalal92/understanding-the-minilibx-a-practical-dive-into-x-window-programming-api-in-c-cb8a6f72bec3)
 - [Lodev](https://lodev.org/cgtutor/raycasting.html)
 
 ## Slack threads
@@ -16,12 +17,20 @@
 
 ## Prio 1
 
+- [ ] Check repairs needed to be done on MacOS minilibx (cf. Slack) - might already be done?
 - [ ] Minilibx
 - [ ] Raycasting
 - [ ] Implement xallocs functions (that cleanup the game, free (?) and exit) (?)
 - [ ] Remaining comments parsing
+- [ ] Review what keycodes do
+- [ ] Check for invalid texture paths? (just returns 1, no error message)
+
 
 ## Prio 2
 
 - [ ] Fix relinking Makefile
 - [ ] README and norminette
+- [ ] TODO comments (cleanup before eval)
+
+## Prio 3
+- [ ] Darken by distance (there is no alpha, but we can make far walls look darker)
