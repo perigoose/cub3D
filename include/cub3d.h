@@ -69,7 +69,7 @@
 /* *************** */
 
 // Texture indices (used by tex[] and tex_path[])
-typedef enum	e_dir
+typedef enum e_dir
 {
 	NO,
 	SO,
@@ -77,7 +77,7 @@ typedef enum	e_dir
 	EA
 }	t_dir;
 
-typedef enum	e_rgb
+typedef enum e_rgb
 {
 	R,
 	G,
@@ -150,7 +150,7 @@ typedef struct s_cub
 int		on_keydown(int keycode, t_cub *cub);
 
 // game_init.c
-void		game_run(t_cub *cub);
+void	game_run(t_cub *cub);
 
 // game_close.c
 int		game_close(t_cub *cub, int status);
@@ -167,19 +167,19 @@ int		render_frame(t_cub *cub);
 /* *************** */
 
 // file_name_and_validity.c
-int			file_name_and_validity_check(int ac, char **av);
+int		file_name_and_validity_check(int ac, char **av);
 
 // hub_parse_file.c
-int			parse_file(t_cub *cub, char *filepath);
+int		parse_file(t_cub *cub, char *filepath);
 
 /* ************* */
 /*     utils     */
 /* ************* */
 
 // errors.c
-int			err_hub(int idx, char *message);
+int		err_hub(int idx, char *message);
 
 // free_cub_struct.c
-void		free_cub(t_cub *cub);
+void	free_cub(t_cub *cub);
 
 #endif

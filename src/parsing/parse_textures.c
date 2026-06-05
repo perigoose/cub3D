@@ -24,7 +24,7 @@ static int	store_path(t_cub *cub, t_dir dir, const char *prefix, char *line)
 
 int	parse_textures(t_cub *cub, char **lines)
 {
-    static const char   *prefix[4] = {"NO ", "SO ", "WE ", "EA "};
+	static const char	*prefix[4] = {"NO ", "SO ", "WE ", "EA "};
 	int					i;
 	t_dir				dir;
 
