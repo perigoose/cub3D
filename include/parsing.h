@@ -27,9 +27,10 @@ typedef struct s_parse_colors
 /* ***************************** */
 
 int		check_filename(char *s);
-int		parse_textures(t_cub *map_d, char *av, int fd, char *temp);
-int		parse_colors(t_cub *map, char *av, int fd);
-int		parse_map(t_cub *map_d, char *filename, int n_lines);
+char	**read_file(char *path);
+int		parse_textures(t_cub *cub, char **lines);
+int		parse_colors(t_cub *cub, char **lines);
+int		parse_map(t_cub *cub, char **lines);
 int		count_lines(char *filename);
 int		verify_map(char **map);
 int		scan_surroundings(char **map, int i, int y);

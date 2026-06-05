@@ -12,13 +12,13 @@
 
 #include "parsing.h"
 
-static int	final_check_for_errors(t_cub *map_d, t_parse_colors *p)
+static int	final_check_for_errors(t_cub *cub, t_parse_colors *p)
 {
 	if (p->counterf == 0 || p->counterc == 0)
-		return (err_hub(7, NULL), 0);
-	if (map_d->floor_color[0] == -1 || map_d->floor_color[1] == -1
-		|| map_d->floor_color[2] == -1 || map_d->ceiling_color[0] == -1
-		|| map_d->ceiling_color[1] == -1 || map_d->ceiling_color[2] == -1)
+		return (err_hub(3, NULL), 0);
+	if (cub->floor_color[0] == -1 || cub->floor_color[1] == -1
+		|| cub->floor_color[2] == -1 || cub->ceiling_color[0] == -1
+		|| cub->ceiling_color[1] == -1 || cub->ceiling_color[2] == -1)
 		return (err_hub(7, NULL), 0);
 	return (1);
 }
@@ -71,46 +71,36 @@ static int	convert_str_to_int(char *temp, int *x_color)
 	return (1);
 }
 
-static int	floor_or_ceiling(t_parse_colors *p, t_cub *map_d)
+static int	floor_or_ceiling(t_parse_colors *p, t_cub *cub)
 {
 	if (ft_strncmp(p->temp, "F ", 2) == 0 && p->counterf == 0)
 	{
-		if (!convert_str_to_int(p->temp, map_d->floor_color))
+		if (!convert_str_to_int(p->temp, cub->floor_color))
 			return (0);
 		p->counterf = 1;
 	}
 	else if (ft_strncmp(p->temp, "C ", 2) == 0 && p->counterc == 0)
 	{
-		if (!convert_str_to_int(p->temp, map_d->ceiling_color))
+		if (!convert_str_to_int(p->temp, cub->ceiling_color))
 			return (0);
 		p->counterc = 1;
 	}
 	return (1);
 }
 
-int	parse_colors(t_cub *map_d, char *av, int fd)
+int	parse_colors(t_cub *cub, char **lines)
 {
 	t_parse_colors	p;
+	int				i;
 
 	ft_bzero(&p, sizeof(t_parse_colors));
-	fd = open(av, O_RDONLY);
-	if (fd < 0)
-		return (err_hub(0, "in " __FILE__ ",'open' failed."), 0);
-	while (1)
+	i = 0;
+	while (lines[i])
 	{
-		p.temp = get_next_line(fd);
-		if (!p.temp)
-			break ;
-		if (!floor_or_ceiling(&p, map_d))
-		{
-			free(p.temp);
-			get_next_line(-1);
-			close(fd);
+		p.temp = lines[i];
+		if (!floor_or_ceiling(&p, cub))
 			return (0);
-		}
-		free(p.temp);
+		i++;
 	}
-	if (!final_check_for_errors(map_d, &p))
-		return (close(fd), 0);
-	return (close(fd), 1);
+	return (final_check_for_errors(cub, &p));
 }

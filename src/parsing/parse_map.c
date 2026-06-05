@@ -57,40 +57,16 @@ static char	**fill_in_valid_lines(char **m, char **new_m, int i, int nu_lines)
 	return (ft_arrfree(m), new_m);
 }
 
-// Fills the map with the lines from the file,
-// then calls reorganize to remove empty lines and free them.
-static int	fill_map(char *filename, char **map, int max_lines)
+int	parse_map(t_cub *cub, char **lines)
 {
-	int	i;
-	int	fd;
+	size_t	n;
 
-	i = 0;
-	fd = open(filename, O_RDONLY);
-	if (fd < 0)
-		return (close(fd), err_hub(11, "in " __FILE__), 0);
-	while (i < max_lines)
-	{
-		map[i] = get_next_line(fd);
-		if (!map[i])
-			break ;
-		i++;
-	}
-	get_next_line(-1);
-	if (i < max_lines)
-		return (close(fd), err_hub(12, "in <fill_map>"), 0);
-	return (close(fd), 1);
-}
-
-int	parse_map(t_cub *map_d, char *filename, int n_lines)
-{
-	map_d->map = malloc(sizeof(char *) * (n_lines + 1));
-	if (!map_d->map)
+	cub->map = ft_arrdup(lines);
+	if (!cub->map)
 		return (0);
-	ft_bzero(map_d->map, sizeof(char *) * (n_lines + 1));
-	if (!fill_map(filename, map_d->map, n_lines))
-		return (0);
-	map_d->map = fill_in_valid_lines(map_d->map, NULL, n_lines - 1, 0);
-	if (!map_d->map)
+	n = ft_arrlen(cub->map);
+	cub->map = fill_with_valid_lines(cub->map, NULL, n - 1, 0);
+	if (!cub->map)
 		return (0);
 	return (1);
 }
