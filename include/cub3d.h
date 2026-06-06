@@ -135,6 +135,8 @@ typedef struct s_cub
 	char		**map;
 	int			ceiling_color[3];	// R,G,B
 	int			floor_color[3];
+	int			player_pos[2];		// TODO: needed?
+	char		player_nswe;		// TODO: needed?
 	t_player	player;				// Filled by parsing, read by raycasting
 }	t_cub;
 
@@ -167,9 +169,9 @@ int		render_frame(t_cub *cub);
 /* *************** */
 
 // file_name_and_validity.c
-int		file_name_and_validity_check(int ac, char **av);
+int		file_name_and_validity_check(int argc, char **argv);
 
-// hub_parse_file.c
+// parse_file.c
 int		parse_file(t_cub *cub, char *filepath);
 
 /* ************* */
@@ -179,7 +181,7 @@ int		parse_file(t_cub *cub, char *filepath);
 // errors.c
 int		err_hub(int idx, char *message);
 
-// free_cub_struct.c
+// free.c
 void	free_cub(t_cub *cub);
 
 #endif

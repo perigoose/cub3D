@@ -42,6 +42,6 @@ int	parse_textures(t_cub *cub, char **lines)
 	dir = 0;
 	while (dir < 4)
 		if (!cub->tex_path[dir++])
-			return (0);
+			return (err_hub(6, NULL), 0);
 	return (1);
 }

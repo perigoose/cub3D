@@ -38,7 +38,7 @@ static char	*get_filename_raw(char *s)
 
 static int	check_filename(char *s)
 {
-	int		y;
+	size_t	y;
 
 	y = 0;
 	if (!s)
@@ -72,13 +72,13 @@ static int	check_file_validity(char *filename)
 	return (1);
 }
 
-int	file_name_and_validity_check(int ac, char **av)
+int	file_name_and_validity_check(int argc, char **argv)
 {
-	if (ac != 2)
+	if (argc != 2)
 		return (err_hub(1, NULL));
-	if (!check_filename(av[1]))
+	if (!check_filename(argv[1]))
 		return (1);
-	if (!check_file_validity(av[1]))
+	if (!check_file_validity(argv[1]))
 		return (1);
 	return (0);
 }

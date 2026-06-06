@@ -20,20 +20,12 @@ static int	look_for_valid_lines(const char *line)
 	if (line[0] == '\n')
 		return (0);
 	while (line[i])
-	{
-		if (line[i] && line[i] != '\n'
-			&& line[i] != ' ' && line[i] != '1'
-			&& line[i] != '0' && line[i] != 'N' && line[i] != 'S'
-			&& line[i] != 'E' && line[i] != 'W')
-		{
+		if (!ft_strchr(" 01NSWE\n", line[i++]))
 			return (0);
-		}
-		i++;
-	}
 	return (1);
 }
 
-static char	**fill_in_valid_lines(char **m, char **new_m, int i, int nu_lines)
+static char	**fill_in_valid_lines(char **m, char **new_m, size_t i, int nu_lines)
 {
 	int	y;
 
@@ -65,7 +57,7 @@ int	parse_map(t_cub *cub, char **lines)
 	if (!cub->map)
 		return (0);
 	n = ft_arrlen(cub->map);
-	cub->map = fill_with_valid_lines(cub->map, NULL, n - 1, 0);
+	cub->map = fill_in_valid_lines(cub->map, NULL, n - 1, 0);
 	if (!cub->map)
 		return (0);
 	return (1);

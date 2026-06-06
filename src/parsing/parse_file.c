@@ -22,7 +22,7 @@ int	parse_file(t_cub *cub, char *filepath)
 	if (!parse_textures(cub, lines)
 		|| !parse_colors(cub, lines)
 		|| !parse_map(cub, lines)
-		|| !verify_map(cub->map))
+		|| !verify_map(cub))
 		return (ft_arrfree(lines), 0);
 	return (ft_arrfree(lines), 1);
 }

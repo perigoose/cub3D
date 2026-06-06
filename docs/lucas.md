@@ -29,6 +29,7 @@
 - [ ] README and norminette
 - [ ] TODO comments (cleanup before eval)
 - [ ] Review what keymasks do
+- [ ] Bash tester for parsing
 
 ## Prio 3
 - [ ] Darken by distance (there is no alpha, but we can make far walls look darker)

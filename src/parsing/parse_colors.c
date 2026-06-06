@@ -15,10 +15,13 @@
 static int	final_check_for_errors(t_cub *cub, t_parse_colors *p)
 {
 	if (p->counterf == 0 || p->counterc == 0)
-		return (err_hub(3, NULL), 0);
-	if (cub->floor_color[0] == -1 || cub->floor_color[1] == -1
-		|| cub->floor_color[2] == -1 || cub->ceiling_color[0] == -1
-		|| cub->ceiling_color[1] == -1 || cub->ceiling_color[2] == -1)
+		return (err_hub(7, NULL), 0);
+	if (cub->floor_color[R] == -1
+		|| cub->floor_color[G] == -1
+		|| cub->floor_color[B] == -1
+		|| cub->ceiling_color[R] == -1
+		|| cub->ceiling_color[G] == -1
+		|| cub->ceiling_color[B] == -1)
 		return (err_hub(7, NULL), 0);
 	return (1);
 }

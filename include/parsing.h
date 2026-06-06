@@ -26,14 +26,11 @@ typedef struct s_parse_colors
 /*     FUNCTION DECLARATIONS     */
 /* ***************************** */
 
-int		check_filename(char *s);
 char	**read_file(char *path);
 int		parse_textures(t_cub *cub, char **lines);
 int		parse_colors(t_cub *cub, char **lines);
 int		parse_map(t_cub *cub, char **lines);
-int		count_lines(char *filename);
-int		verify_map(char **map);
+int		verify_map(t_cub *cub);
 int		scan_surroundings(char **map, int i, int y);
-char	**fill_back_with_zeros(char **map, const int *pos, char direction);
 
 #endif
