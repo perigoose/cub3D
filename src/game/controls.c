@@ -45,5 +45,24 @@ int	on_keyup(int keycode, t_cub *cub)
 		cub->keys.left = 0;
 	else if (keycode == KEY_RIGHT)
 		cub->keys.right = 0;
+	else if (keycode == KEY_M)
+		cub->mouse_on = !cub->mouse_on;
+	return (0);
+}
+
+// Rotates by horizontal offset from window center, then recenters the
+// cursor so it never escapes the window. The recenter fires another motion
+// event with dx=0, which is a harmless no-op (no infinite loop).
+int	on_mouse(int x, int y, t_cub *cub)
+{
+	int	dx;
+
+	(void)y;
+	if (!cub->mouse_on)
+		return (0);
+	dx = x - WIDTH / 2;
+	if (dx != 0)
+		rotate(&cub->player, dx * MOUSE_SENS);
+	mlx_mouse_move(cub->win, WIDTH / 2, HEIGHT / 2);
 	return (0);
 }

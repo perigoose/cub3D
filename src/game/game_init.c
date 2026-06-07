@@ -16,6 +16,7 @@ static void	setup_hooks(t_cub *cub)
 {
 	mlx_hook(cub->win, EV_KEYDOWN, MASK_KEYDOWN, on_keydown, cub);
 	mlx_hook(cub->win, EV_KEYUP, MASK_KEYUP, on_keyup, cub);
+	mlx_hook(cub->win, EV_MOUSEMOVE, MASK_MOUSEMOVE, on_mouse, cub);
 	mlx_hook(cub->win, EV_DESTROY, 0, on_destroy, cub);
 	mlx_loop_hook(cub->mlx, render_frame, cub);
 }

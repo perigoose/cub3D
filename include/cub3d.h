@@ -29,23 +29,27 @@
 /* ************** */
 
 // Window size
-# define HEIGHT	700
-# define WIDTH	1000
+# define HEIGHT 700
+# define WIDTH 1000
 
 // Speed
-# define MOVE_SPEED	0.05
-# define ROT_SPEED	0.03
+# define MOVE_SPEED 0.05
+# define ROT_SPEED 0.03
+# define MOUSE_SENS 0.0015
 
 // Event codes
-# define EV_KEYDOWN	2
-# define EV_KEYUP	3
-# define EV_DESTROY	17
+# define EV_KEYDOWN 2
+# define EV_KEYUP 3
+# define EV_DESTROY 17
+# define EV_MOUSEMOVE 6
 # ifdef __APPLE__
-#  define MASK_KEYDOWN	0
-#  define MASK_KEYUP	0
+#  define MASK_KEYDOWN 0
+#  define MASK_KEYUP 0
+#  define MASK_MOUSEMOVE 0
 # elif __linux__
-#  define MASK_KEYDOWN	1
-#  define MASK_KEYUP	2
+#  define MASK_KEYDOWN 1
+#  define MASK_KEYUP 2
+#  define MASK_MOUSEMOVE 64
 # else
 #  error "Unsupported OS"
 # endif
@@ -57,6 +61,7 @@
 #  define KEY_A 0
 #  define KEY_S 1
 #  define KEY_D 2
+#  define KEY_M 46
 #  define KEY_LEFT 123
 #  define KEY_RIGHT 124
 # elif __linux__
@@ -65,6 +70,7 @@
 #  define KEY_A 97
 #  define KEY_S 115
 #  define KEY_D 100
+#  define KEY_M 109
 #  define KEY_LEFT 65361
 #  define KEY_RIGHT 65363
 # else
@@ -173,6 +179,7 @@ typedef struct s_cub
 	int			floor_color[3];
 	t_player	player;				// Filled by parsing, read by raycasting
 	t_keys		keys;
+	int			mouse_on;
 }	t_cub;
 
 /* ***************************** */
@@ -186,6 +193,7 @@ typedef struct s_cub
 // controls.c
 int		on_keydown(int keycode, t_cub *cub);
 int		on_keyup(int keycode, t_cub *cub);
+int		on_mouse(int x, int y, t_cub *cub);
 
 // game_init.c
 void	game_run(t_cub *cub);
@@ -198,6 +206,7 @@ int		on_destroy(t_cub *cub);
 int		load_textures(t_cub *cub);
 
 // move.c
+void	rotate(t_player *p, double a);
 void	update_player(t_cub *cub);
 
 // player_init.c

@@ -37,7 +37,7 @@ static void	accum_move(t_keys *k, t_player *p, double *dx, double *dy)
 }
 
 // Rotates dir and plane by angle `a` (2D rotation matrix).
-static void	rotate(t_player *p, double a)
+void	rotate(t_player *p, double a)
 {
 	double	old_dx;
 	double	old_px;
