@@ -17,6 +17,8 @@ void	put_pixel(t_img *img, int x, int y, int color)
 	int		pixel_size;
 	char	*pixel;
 
+	if (x < 0 || y < 0 || x >= WIDTH || y >= HEIGHT)
+		return ;
 	pixel_size = (img->bpp / 8);
 	pixel = img->pixbuf + (y * img->line_len + x * pixel_size);
 	*(int *)pixel = color;
@@ -50,6 +52,7 @@ int	render_frame(t_cub *cub)
 	x = 0;
 	while (x < WIDTH)
 		cast_ray(cub, x++);
+	draw_minimap(cub);
 	mlx_put_image_to_window(cub->mlx, cub->win, cub->frame.ptr, 0, 0);
 	return (1);
 }

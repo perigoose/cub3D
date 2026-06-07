@@ -37,6 +37,10 @@
 # define ROT_SPEED 0.03
 # define MOUSE_SENS 0.0015
 
+// Minimap
+# define MINIMAP_TILE 10
+# define MINIMAP_MARGIN 10
+
 // Event codes
 # define EV_KEYDOWN 2
 # define EV_KEYUP 3
@@ -180,6 +184,8 @@ typedef struct s_cub
 	t_player	player;				// Filled by parsing, read by raycasting
 	t_keys		keys;
 	int			mouse_on;
+	int			minimap_x;
+	int			minimap_y;
 }	t_cub;
 
 /* ***************************** */
@@ -204,6 +210,9 @@ int		on_destroy(t_cub *cub);
 
 // load_textures.c
 int		load_textures(t_cub *cub);
+
+// minimap.c
+void	draw_minimap(t_cub *cub);
 
 // move.c
 void	rotate(t_player *p, double a);

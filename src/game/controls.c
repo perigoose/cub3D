@@ -62,7 +62,9 @@ int	on_mouse(int x, int y, t_cub *cub)
 		return (0);
 	dx = x - WIDTH / 2;
 	if (dx != 0)
+	{
 		rotate(&cub->player, dx * MOUSE_SENS);
-	mlx_mouse_move(cub->win, WIDTH / 2, HEIGHT / 2);
+		mlx_mouse_move(cub->win, WIDTH / 2, HEIGHT / 2);
+	}
 	return (0);
 }

@@ -27,13 +27,25 @@ static void	try_move(t_cub *cub, double nx, double ny)
 static void	accum_move(t_keys *k, t_player *p, double *dx, double *dy)
 {
 	if (k->w)
-		(*dx += p->dir_x * MOVE_SPEED, *dy += p->dir_y * MOVE_SPEED);
+	{
+		*dx += p->dir_x * MOVE_SPEED;
+		*dy += p->dir_y * MOVE_SPEED;
+	}
 	if (k->s)
-		(*dx -= p->dir_x * MOVE_SPEED, *dy -= p->dir_y * MOVE_SPEED);
+	{
+		*dx -= p->dir_x * MOVE_SPEED;
+		*dy -= p->dir_y * MOVE_SPEED;
+	}
 	if (k->a)
-		(*dx += p->dir_y * MOVE_SPEED, *dy -= p->dir_x * MOVE_SPEED);
+	{
+		*dx += p->dir_y * MOVE_SPEED;
+		*dy -= p->dir_x * MOVE_SPEED;
+	}
 	if (k->d)
-		(*dx -= p->dir_y * MOVE_SPEED, *dy += p->dir_x * MOVE_SPEED);
+	{
+		*dx -= p->dir_y * MOVE_SPEED;
+		*dy += p->dir_x * MOVE_SPEED;
+	}
 }
 
 // Rotates dir and plane by angle `a` (2D rotation matrix).
