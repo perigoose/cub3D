@@ -20,6 +20,7 @@
 # include "libft.h"
 # include "mlx.h"
 # include <fcntl.h>
+# include <math.h>
 # include <stdlib.h>
 # include <unistd.h>
 
@@ -28,16 +29,23 @@
 /* ************** */
 
 // Window size
-# define WIN_HEIGHT 700
-# define WIN_WIDTH 700
+# define HEIGHT	700
+# define WIDTH	1000
+
+// Speed
+# define MOVE_SPEED	0.05
+# define ROT_SPEED	0.03
 
 // Event codes
-# define EV_KEYDOWN 2
-# define EV_DESTROY 17
+# define EV_KEYDOWN	2
+# define EV_KEYUP	3
+# define EV_DESTROY	17
 # ifdef __APPLE__
-#  define MASK_KEYDOWN 0
+#  define MASK_KEYDOWN	0
+#  define MASK_KEYUP	0
 # elif __linux__
-#  define MASK_KEYDOWN 1
+#  define MASK_KEYDOWN	1
+#  define MASK_KEYUP	2
 # else
 #  error "Unsupported OS"
 # endif
@@ -113,6 +121,26 @@ typedef struct s_img
 	int		height;
 }	t_img;
 
+typedef struct s_ray
+{
+	double	dir_x;		// ray direction (per column)
+	double	dir_y;
+	int		map_x;		// current grid cell during DDA
+	int		map_y;
+	double	delta_x;	// dist to cross one full cell on x
+	double	delta_y;	// dist to cross one full cell on y
+	double	side_x;		// running dist to next x-side
+	double	side_y;		// running dist to next y-side
+	int		step_x;		// -1 or +1: grid walk direction
+	int		step_y;
+	int		side;		// 0 = hit on x-side (WE/EA), 1 = y-side (NO/SO)
+	double	perp_dist;	// perpendicular wall distance (anti-fisheye)
+	double	wall_x;		// fractional hit pos along the wall face [0,1)
+	int		line_h;		// projected wall height
+	int		start;		// top pixel (clamped)
+	int		end;		// bottom pixel (clamped)
+}	t_ray;
+
 typedef struct s_player
 {
 	double	x;			// position on the map grid
@@ -121,8 +149,17 @@ typedef struct s_player
 	double	dir_y;
 	double	plane_x;	// camera plane (perpendicular to dir, controls FOV)
 	double	plane_y;
-
 }	t_player;
+
+typedef struct s_keys
+{
+	int	w;
+	int	s;
+	int	a;
+	int	d;
+	int	left;
+	int	right;
+}	t_keys;
 
 typedef struct s_cub
 {
@@ -135,6 +172,7 @@ typedef struct s_cub
 	int			ceiling_color[3];	// R,G,B
 	int			floor_color[3];
 	t_player	player;				// Filled by parsing, read by raycasting
+	t_keys		keys;
 }	t_cub;
 
 /* ***************************** */
@@ -147,6 +185,7 @@ typedef struct s_cub
 
 // controls.c
 int		on_keydown(int keycode, t_cub *cub);
+int		on_keyup(int keycode, t_cub *cub);
 
 // game_init.c
 void	game_run(t_cub *cub);
@@ -158,11 +197,22 @@ int		on_destroy(t_cub *cub);
 // load_textures.c
 int		load_textures(t_cub *cub);
 
+// move.c
+void	update_player(t_cub *cub);
+
 // player_init.c
-void    set_player(t_player *p, int row, int col, char c);
+void	set_player(t_player *p, int row, int col, char c);
+
+// raycast.c
+void	cast_ray(t_cub *cub, int x);
 
 // render.c
+void	put_pixel(t_img *img, int x, int y, int color);
 int		render_frame(t_cub *cub);
+
+// texturing
+void	set_wall_x(t_ray *ray, t_player *p);
+void	draw_column(t_cub *cub, int x, t_ray *ray);
 
 /* *************** */
 /*     parsing     */
