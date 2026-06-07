@@ -12,11 +12,11 @@
 
 #include "parsing.h"
 
-int	parse_file(t_cub *cub, char *filepath)
+int	parse_file(t_cub *cub, char *path)
 {
 	char	**lines;
 
-	lines = read_file(filepath);
+	lines = read_file(path);
 	if (!lines)
 		return (0);
 	if (!parse_textures(cub, lines)

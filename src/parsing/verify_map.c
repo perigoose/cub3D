@@ -12,113 +12,81 @@
 
 #include "parsing.h"
 
-static char	**fill_back_with_zeros(t_cub *cub)
+static int	is_void(char **map, int x, int y)
 {
-	int	i;
-	int	y;
-
-	i = 0;
-	y = 0;
-	while (cub->map[i])
-	{
-		while (cub->map[i][y])
-		{
-			if (cub->map[i][y] == 'X')
-				cub->map[i][y] = '0';
-			y++;
-		}
-		y = 0;
-		i++;
-	}
-	cub->map[cub->player_pos[0]][cub->player_pos[1]] = cub->player_nswe;
-	return (cub->map);
+	if (x < 0 || y < 0 || !map[y])
+		return (1);
+	if (x >= (int)ft_strlen(map[y]))
+		return (1);
+	return (map[y][x] == ' ' || map[y][x] == '\n');
 }
 
-static int	map_is_closed(char **map, int x, int y)
+// Closed iff every floor cell ('0') has a non-void neighbor on all 4 sides.
+static int	map_is_closed(char **map)
 {
-	if (x < 0 || !map[x] || y < 0 || y >= (int)ft_strlen(map[x]))
-		return (0);
-	if (map[x][y] == '1' || map[x][y] == 'X')
-		return (1);
-	map[x][y] = 'X';
-	if (!map_is_closed(map, x, y + 1)
-		|| !map_is_closed(map, x, y - 1)
-		|| !map_is_closed(map, x + 1, y)
-		|| !map_is_closed(map, x - 1, y)
-		|| !map_is_closed(map, x - 1, y - 1)
-		|| !map_is_closed(map, x + 1, y + 1)
-		|| !map_is_closed(map, x - 1, y + 1)
-		|| !map_is_closed(map, x + 1, y - 1))
-		return (0);
+	int	x;
+	int	y;
+
+	y = 0;
+	while (map[y])
+	{
+		x = 0;
+		while (map[y][x])
+		{
+			if (map [y][x] == '0'
+				&& (is_void(map, x, y - 1)
+				|| is_void(map, x, y + 1)
+				|| is_void(map, x - 1, y)
+				|| is_void(map, x + 1, y)))
+				return (0);
+			x++;
+		}
+		y++;
+	}
 	return (1);
 }
 
-static int	find_player_position(t_cub *cub, int *i, int in_map)
+// Outputs the single spawn coords; rejects if 0 or >1 players.
+static int	locate_player(char **map, int *px, int *py)
 {
-	while (cub->map[++i[0]])
-	{
-		while (cub->map[i[0]][++i[1]])
-		{
-			if (cub->map[i[0]][i[1]] == '1')
-				in_map = 1;
-			if (ft_strchr("NSWE", cub->map[i[0]][i[1]]) && in_map == 1)
-			{
-				cub->player_pos[0] = i[0];
-				cub->player_pos[1] = i[1];
-				return (1);
-			}
-		}
-		i[1] = -1;
-		in_map = 0;
-	}
-	return (err_hub(15, "in <player_position>"), 0);
-}
+	int	x;
+	int	y;
+	int	count;
 
-static int	map_has_valid_players(t_cub *cub, int i, int y)
-{
-	int	dir;
-
-	dir = 0;
-	while (cub->map[i])
+	count = 0;
+	y = 0;
+	while (map[y])
 	{
-		if (ft_strchr("NSWE", cub->map[i][0]))
-			return (err_hub(8, NULL));
-		while (cub->map[i][y])
+		x = 0;
+		while (map[y][x])
 		{
-			if (ft_strchr("NSWE", cub->map[i][y]))
+			if (ft_strchr("NSWE", map[y][x]))
 			{
-				dir++;
-				cub->player_nswe = cub->map[i][y];
+				*px = x;
+				*py = y;
+				count++;
 			}
-			y++;
+			x++;
 		}
-		i++;
-		y = 0;
+		y++;
 	}
-	if (dir != 1)
-		return (err_hub(14, "in <map_has_valid_players> "), 0);
+	if (count != 1)
+		return (err_hub(6, NULL));
 	return (1);
 }
 
 int	verify_map(t_cub *cub)
 {
-	int		i;
-	int		indexes[2];
+	int		x;
+	int		y;
 
-	i = 0;
-	while (cub->map[i])
-		i++;
-	if (i < 3)
-		return (err_hub(0, "in <verify_map> : map too small, "
-				" or invalid character detected"), 0);
-	if (!map_has_valid_players(cub, 0, 0))
+	if (ft_arrlen(cub->map) < 3)
+		return (err_hub(0, "in <verify_map> : map too small"));
+	if (!locate_player(cub->map, &x, &y))
 		return (0);
-	indexes[0] = -1;
-	indexes[1] = -1;
-	if (!find_player_position(cub, indexes, 0))
-		return (0);
-	if (!map_is_closed(cub->map, cub->player_pos[0], cub->player_pos[1]))
-		return (err_hub(0, "in <verify_map> : Map is not closed"), 0);
-	cub->map = fill_back_with_zeros(cub);
+	set_player(&cub->player, x, y, cub->map[y][x]);
+	cub->map[y][x] = '0';
+	if (!map_is_closed(cub->map))
+		return (err_hub(0, "in <verify_map> : map is not closed"));
 	return (1);
 }

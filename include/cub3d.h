@@ -20,7 +20,6 @@
 # include "libft.h"
 # include "mlx.h"
 # include <fcntl.h>
-# include <stdio.h>
 # include <stdlib.h>
 # include <unistd.h>
 
@@ -135,8 +134,6 @@ typedef struct s_cub
 	char		**map;
 	int			ceiling_color[3];	// R,G,B
 	int			floor_color[3];
-	int			player_pos[2];		// TODO: needed?
-	char		player_nswe;		// TODO: needed?
 	t_player	player;				// Filled by parsing, read by raycasting
 }	t_cub;
 
@@ -161,6 +158,9 @@ int		on_destroy(t_cub *cub);
 // load_textures.c
 int		load_textures(t_cub *cub);
 
+// player_init.c
+void    set_player(t_player *p, int row, int col, char c);
+
 // render.c
 int		render_frame(t_cub *cub);
 
@@ -169,10 +169,10 @@ int		render_frame(t_cub *cub);
 /* *************** */
 
 // file_name_and_validity.c
-int		file_name_and_validity_check(int argc, char **argv);
+int		file_name_and_validity_check(int argc, char *path);
 
 // parse_file.c
-int		parse_file(t_cub *cub, char *filepath);
+int		parse_file(t_cub *cub, char *path);
 
 /* ************* */
 /*     utils     */

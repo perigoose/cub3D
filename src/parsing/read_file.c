@@ -11,50 +11,52 @@
 /* ************************************************************************** */
 
 #include "cub3d.h"
-#include "libft.h"
 
-static int	count_lines(char *filename)
+static char	**list_to_array(t_list *lst)
 {
-	int		n;
-	int		fd;
-	char	*line;
+	char	**lines;
+	int		i;
 
-	n = 0;
-	fd = open(filename, O_RDONLY);
-	if (fd < 0)
-		return (err_hub(11, "in "__FILE__), 0);
-	line = get_next_line(fd);
-	while (line)
+	lines = ft_calloc(ft_lstsize(lst) + 1, sizeof(char *));
+	if (!lines)
+		return (NULL);
+	i = 0;
+	while (lst)
 	{
-		n++;
-		free(line);
-		line = get_next_line(fd);
+		lines[i] = lst->content;
+		lst->content = NULL;
+		lst = lst->next;
+		i++;
 	}
-	close(fd);
-	return (n);
+	return (lines);
 }
 
+// Single open, single pass: GNL -> linked list -> char ** (NULL-terminated).
 char	**read_file(char *path)
 {
-	int		n;
 	int		fd;
-	char	**lines;
+	t_list	*lst;
+	t_list	*node;
 	char	*line;
+	char	**lines;
 
-	n = count_lines(path);
 	fd = open(path, O_RDONLY);
 	if (fd < 0)
-		return (err_hub(11, "in " __FILE__), NULL);
-	lines = ft_calloc((n + 1), sizeof(char *));
-	if (!lines)
-		return (close(fd), NULL);
-	n = 0;
+		return (err_hub(9, "in <read_file>"), NULL);
+	lst = NULL;
 	line = get_next_line(fd);
 	while (line)
 	{
-		lines[n++] = line;
+		node = ft_lstnew(line);
+		if (!node)
+			return (free(line), close(fd), ft_lstclear(&lst, free), NULL);
+		ft_lstadd_back(&lst, node);
 		line = get_next_line(fd);
 	}
 	close(fd);
+	lines = list_to_array(lst);
+	ft_lstclear(&lst, free);
+	if (!lines)
+		return (err_hub(10, "in <read_file>"), NULL);
 	return (lines);
 }

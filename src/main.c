@@ -19,10 +19,7 @@ int	main(int argc, char **argv)
 	int		i;
 
 	ft_bzero(&cub, sizeof(t_cub));
-	ft_memset(cub.floor_color, -1, sizeof(int) * 3);
-	ft_memset(cub.ceiling_color, -1, sizeof(int) * 3);
-	ft_memset(cub.player_pos, -1, sizeof(int) * 2);
-	if (file_name_and_validity_check(argc, argv))
+	if (!file_name_and_validity_check(argc, argv[1]))
 		return (1);
 	if (!parse_file(&cub, argv[1]))
 		return (free_cub(&cub), 1);

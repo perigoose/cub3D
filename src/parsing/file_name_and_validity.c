@@ -12,73 +12,51 @@
 
 #include "parsing.h"
 
-static char	*get_filename_raw(char *s)
+static char	*get_basename(char *path)
 {
-	int	i;
+	char	*slash;
 
-	i = 0;
-	while (s[i])
-	{
-		if (s[i] == '/')
-		{
-			while (s[i] == '/')
-				i++;
-			if (s[i])
-			{
-				s += i;
-				i = 0;
-			}
-			else
-				return (s);
-		}
-		i++;
-	}
-	return (s);
+	slash = ft_strrchr(path, '/');
+	if (slash)
+		return (slash + 1);
+	return (path);
 }
 
-static int	check_filename(char *s)
+// File must be "<name>.cub", with at least 1 char before ".cub".
+static int	has_cub_extension(char *path)
 {
-	size_t	y;
+	char	*basename;
+	size_t	len;
 
-	y = 0;
-	if (!s)
-		return (err_hub(2, NULL), 0);
-	s = get_filename_raw(s);
-	if (!s)
-		return (err_hub(2, NULL), 0);
-	y = ft_strlen(s);
-	if (y < 5 || s[y - 4] != '.' || !s[y - 5])
-		return (err_hub(5, NULL), 0);
+	basename = get_basename(path);
+	len = ft_strlen(basename);
+	if (len < 5 || ft_strncmp(basename + len - 4, ".cub", 4))
+		return (err_hub(4, NULL));
 	return (1);
 }
 
-static int	check_file_validity(char *filename)
+// Opens the file and confirms it is non-empty.
+static int	is_readable_nonempty(char *path)
 {
 	int		fd;
-	ssize_t	ret;
-	char	temp[1];
+	char	c;
 
-	if (!filename)
-		return (0);
-	fd = 0;
-	ret = 0;
-	fd = open(filename, O_RDONLY);
+	fd = open(path, O_RDONLY);
 	if (fd < 0)
-		return (err_hub(3, NULL), 0);
-	ret = read(fd, temp, 1);
-	if (ret <= 0)
-		return (err_hub(4, NULL), 0);
+		return (err_hub(2, NULL));
+	if (read(fd, &c, 1) <= 0)
+		return (close(fd), err_hub(3, NULL));
 	close (fd);
 	return (1);
 }
 
-int	file_name_and_validity_check(int argc, char **argv)
+int	file_name_and_validity_check(int argc, char *path)
 {
 	if (argc != 2)
 		return (err_hub(1, NULL));
-	if (!check_filename(argv[1]))
-		return (1);
-	if (!check_file_validity(argv[1]))
-		return (1);
-	return (0);
+	if (!has_cub_extension(path))
+		return (0);
+	if (!is_readable_nonempty(path))
+		return (0);
+	return (1);
 }
