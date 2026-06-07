@@ -18,18 +18,19 @@
 ## Prio 1
 
 - [x] Minilibx
-- [ ] Check repairs needed to be done on MacOS minilibx (cf. Slack) - might already be done?
 - [ ] Raycasting
-- [ ] Remaining comments parsing
-- [ ] Check for invalid texture paths? (just returns 1, no error message)
+- [ ] Review what keymasks do
 
 ## Prio 2
 
-- [ ] Fix relinking Makefile
-- [ ] README and norminette
-- [ ] TODO comments (cleanup before eval)
-- [ ] Review what keymasks do
-- [ ] Bash tester for parsing
+- [ ] Minilibx: Check repairs needed to be done on MacOS (cf. Slack) - might already be done?
+- [ ] Makefile: Fix relinking
+- [ ] Evaluation: TODO comments & cleanup
+- [ ] Evaluation: README and norminette
 
 ## Prio 3
 - [ ] Darken by distance (there is no alpha, but we can make far walls look darker)
+- [ ] Parsing: remaining comments
+- [ ] Parsing: Bash tester
+- [ ] Parsing: Check for invalid texture paths? (currently just returns 1, no error message)
+- [ ] Parsing: Reject undesired lines (specs not a valid texture, color or map)
