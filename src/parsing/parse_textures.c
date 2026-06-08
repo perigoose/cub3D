@@ -17,10 +17,10 @@ static int	store_path(t_cub *cub, t_dir dir, const char *prefix, char *line)
 	if (ft_strncmp(line, prefix, 3))
 		return (1);
 	if (cub->tex_path[dir])
-		return (err_hub(0, "duplicate texture identifier"));
+		return (error("Textures: duplicate texture"));
 	cub->tex_path[dir] = ft_strtrim(line + 3, " \t\n");
 	if (!cub->tex_path[dir])
-		return (err_hub(10, "in <store_path>"));
+		return (error("malloc failed"));
 	return (1);
 }
 
@@ -45,6 +45,6 @@ int	parse_textures(t_cub *cub, char **lines)
 	dir = 0;
 	while (dir < 4)
 		if (!cub->tex_path[dir++])
-			return (err_hub(5, "in <parse_textures>"));
+			return (error("Textures: missing texture"));
 	return (1);
 }

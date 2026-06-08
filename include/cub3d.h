@@ -22,6 +22,7 @@
 # include <fcntl.h>
 # include <math.h>
 # include <stdlib.h>
+# include <stdio.h>
 # include <unistd.h>
 
 /* ************** */
@@ -96,13 +97,6 @@ typedef enum e_dir
 	WE,
 	EA
 }	t_dir;
-
-typedef enum e_rgb
-{
-	R,
-	G,
-	B
-}	t_rgb;
 
 // ptr:
 // 	- Opaque handle to the mlx image object
@@ -196,38 +190,29 @@ typedef struct s_cub
 /*     FUNCTION DECLARATIONS     */
 /* ***************************** */
 
-/* ************ */
-/*     game     */
-/* ************ */
+/* **************** */
+/*     controls     */
+/* **************** */
 
 // controls.c
 int		on_keydown(int keycode, t_cub *cub);
 int		on_keyup(int keycode, t_cub *cub);
 int		on_mouse(int x, int y, t_cub *cub);
 
-// dda.c
-void	run_dda(t_ray *ray, char **map);
-void	init_ray(t_ray *ray, t_player *p, int x);
-
-// game_init.c
-void	game_run(t_cub *cub);
-
-// game_close.c
-int		game_close(t_cub *cub, int status);
-int		on_destroy(t_cub *cub);
-
-// load_textures.c
-int		load_textures(t_cub *cub);
-
-// minimap.c
-void	draw_minimap(t_cub *cub);
-
 // move.c
 void	rotate(t_player *p, double a);
 void	update_player(t_cub *cub);
 
-// player_init.c
-void	set_player(t_player *p, int x, int y, char c);
+/* ************** */
+/*     engine     */
+/* ************** */
+
+// dda.c
+void	run_dda(t_ray *ray, char **map);
+void	init_ray(t_ray *ray, t_player *p, int x);
+
+// minimap.c
+void	draw_minimap(t_cub *cub);
 
 // raycast.c
 void	cast_ray(t_cub *cub, int x);
@@ -244,14 +229,11 @@ void	draw_column(t_cub *cub, int x, t_ray *ray);
 /*     parsing     */
 /* *************** */
 
-// file_name_and_validity.c
-int		file_name_and_validity_check(int argc, char *path);
+// parse_colors.c
+int		parse_colors(t_cub *cub, char **lines);
 
 // parse_file.c
 int		parse_file(t_cub *cub, char *path);
-
-// parse_colors.c
-int		parse_colors(t_cub *cub, char **lines);
 
 // parse_map.c
 int		parse_map(t_cub *cub, char **lines);
@@ -266,13 +248,31 @@ char	**read_file(char *path);
 int		verify_map(t_cub *cub);
 
 /* ************* */
+/*     setup     */
+/* ************* */
+
+// game_close.c
+int		game_close(t_cub *cub, int status);
+int		on_destroy(t_cub *cub);
+
+// game_init.c
+void	game_run(t_cub *cub);
+
+// load_textures.c
+int		load_textures(t_cub *cub);
+
+// player_init.c
+void	set_player(t_player *p, int x, int y, char c);
+
+/* ************* */
 /*     utils     */
 /* ************* */
 
-// errors.c
-int		err_hub(int idx, char *message);
+// error.c
+int		error(char *message);
+int		error_sys(char *ctx);
 
-// free.c
+// error.c
 void	free_cub(t_cub *cub);
 
 #endif

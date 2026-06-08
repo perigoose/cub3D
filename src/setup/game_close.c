@@ -28,7 +28,6 @@ static void	destroy_display(void *mlx)
 # error "Unsupported OS"
 #endif
 
-// NOTE: `if cub->mlx` not needed for now (func always called after mlx_init)
 static void	mlx_cleanup(t_cub *cub)
 {
 	int	i;

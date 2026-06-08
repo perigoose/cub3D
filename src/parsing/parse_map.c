@@ -30,12 +30,12 @@ static int	is_map_row(const char *line)
 	return (has_content);
 }
 
-static int	is_blank(const char *line)
+static int	is_blank_line(const char *line)
 {
 	int	i;
 
 	i = 0;
-	while (line[i] == ' ' || line[i] == '\t' || line[i] == '\n')
+	while (ft_strchr(" \t\n", line[i]))
 		i++;
 	return (line[i] == '\0');
 }
@@ -46,17 +46,19 @@ static int	copy_map(t_cub *cub, char **lines, int start, int end)
 
 	cub->map = ft_calloc(end - start + 1, sizeof(char *));
 	if (!cub->map)
-		return (err_hub(10, "in <parse_map>"));
+		return (error("malloc failed"));
 	i = 0;
 	while (start < end)
 	{
-		cub->map[i] = ft_strdup(lines[start++]);
-		if (!cub->map[i++])
+		cub->map[i] = ft_strdup(lines[start]);
+		if (!cub->map[i])
 		{
 			ft_arrfree(cub->map);
 			cub->map = NULL;
-			return (err_hub(10, "in <parse_map>"));
+			return (error("malloc failed"));
 		}
+		start++;
+		i++;
 	}
 	return (1);
 }
@@ -65,10 +67,12 @@ static int	validate_map_block(char **lines, int start, int end)
 {
 	while (start < end)
 	{
-		if (is_blank(lines[start]))
-			return (err_hub(0, "map: empty line inside map"));
-		if (!is_map_row(lines[start]) || ft_strchr(lines[start], '\t'))
-			return (err_hub(0, "map: invalid character"));
+		if (is_blank_line(lines[start]))
+			return (error("Map: empty line inside map"));
+		if (ft_strchr(lines[start], '\t'))
+			return (error("Map: tabs not allowed in maps (use spaces)"));
+		if (!is_map_row(lines[start]))
+			return (error("Map: invalid character"));
 		start++;
 	}
 	return (1);
@@ -83,9 +87,9 @@ int	parse_map(t_cub *cub, char **lines)
 	while (lines[start] && !is_map_row(lines[start]))
 		start++;
 	if (!lines[start])
-		return (err_hub(7, "in <parse_map>"));
+		return (error("Map: no map found"));
 	end = (int)ft_arrlen(lines);
-	while (end > start && is_blank(lines[end - 1]))
+	while (end > start && is_blank_line(lines[end - 1]))
 		end--;
 	if (!validate_map_block(lines, start, end))
 		return (0);

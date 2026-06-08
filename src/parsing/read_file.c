@@ -31,32 +31,42 @@ static char	**list_to_array(t_list *lst)
 	return (lines);
 }
 
+static int	read_lines(int fd, t_list **lst)
+{
+	char	*line;
+	t_list	*node;
+
+	line = get_next_line(fd);
+	if (!line)
+		return (error("File: empty file"));
+	while (line)
+	{
+		node = ft_lstnew(line);
+		if (!node)
+			return (free(line), error("malloc failed"));
+		ft_lstadd_back(lst, node);
+		line = get_next_line(fd);
+	}
+	return (1);
+}
+
 // Single open, single pass: GNL -> linked list -> char ** (NULL-terminated).
 char	**read_file(char *path)
 {
 	int		fd;
 	t_list	*lst;
-	t_list	*node;
-	char	*line;
 	char	**lines;
 
 	fd = open(path, O_RDONLY);
 	if (fd < 0)
-		return (err_hub(9, "in <read_file>"), NULL);
+		return (error_sys(path), NULL);
 	lst = NULL;
-	line = get_next_line(fd);
-	while (line)
-	{
-		node = ft_lstnew(line);
-		if (!node)
-			return (free(line), close(fd), ft_lstclear(&lst, free), NULL);
-		ft_lstadd_back(&lst, node);
-		line = get_next_line(fd);
-	}
+	if (!read_lines(fd, &lst))
+		return (close(fd), ft_lstclear(&lst, free), NULL);
 	close(fd);
 	lines = list_to_array(lst);
 	ft_lstclear(&lst, free);
 	if (!lines)
-		return (err_hub(10, "in <read_file>"), NULL);
+		return (error("malloc failed"), NULL);
 	return (lines);
 }

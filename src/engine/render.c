@@ -26,7 +26,7 @@ void	put_pixel(t_img *img, int x, int y, int color)
 
 static int	rgb_to_int(const int rgb[3])
 {
-	return (rgb[R] << 16 | rgb[G] << 8 | rgb[B]);
+	return (rgb[0] << 16 | rgb[1] << 8 | rgb[2]);
 }
 
 static int	state_changed(t_cub *cub)
