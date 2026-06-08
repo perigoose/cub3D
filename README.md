@@ -1,38 +1,142 @@
+*This project has been created as part of the 42 curriculum by csimonne & lrussier.*
+
 # cub3D
 
-# --------------------------------------------------- #
+## Description
 
-# PARSING :
+`cub3D` is a first-person maze renderer built with raycasting, the technique behind Wolfenstein 3D.
+From a 2D grid map, it projects textured walls in real time, casting one ray per screen column with a DDA grid traversal to find the nearest wall.
 
-## Résumé de la hiérarchie des fonctions
+- *Compatibility: Linux & MacOS*
+- *Language: C*
+- *Libraries:*
+  - *42's graphics library [MiniLibX](https://github.com/42Paris/minilibx-linux)*
+  - *Our own `libft` (in-house C library)*
 
-- `main` : point d'entrée du programme. Initialise la structure `t_cub`, met les couleurs par défaut à `-1`, lance le parsing et vérifie les données. C'est aussi le dernier relais avant la sortie en cas d'erreur.
-- `init_cub` / `free_cub` : allouent et libèrent les ressources de `t_cub`, initialisent les pointeurs à NULL et les compteurs à 0.
-- `parse_args` : vérifie le nombre d'arguments et le nom du fichier `.cub`, puis ouvre le fichier source.
-- `parse_file` : lit le fichier ligne par ligne et répartit chaque ligne entre les différents parsers.
-- `parse_texture` : identifie les préfixes `NO`, `SO`, `WE`, `EA`, contrôle le chemin de la texture, stocke la chaîne dans `t_cub` et valide l'existence du fichier.
-- `parse_color` : gère `F` et `C`, extrait les trois composantes RGB, vérifie la plage 0-255 et compose la couleur en entier.
-- `parse_map` : accumule les lignes de la carte après les identifiants, détecte les lignes vides, puis normalise la carte pour faciliter les vérifications.
-- `check_map` : s'assure que la carte est fermée par des murs, qu'il n'y a qu'un seul point de départ, et qu'aucun caractère invalide n'est présent.
-- `check_elements` : vérifie que toutes les informations obligatoires sont bien définies : 4 textures, 2 couleurs, carte non vide.
-- Fonctions utilitaires : `ft_bzero`, `ft_memset`, `ft_split`, `ft_strdup`, `ft_strlen`, `ft_atoi`, `ft_isdigit`, et autres helpers gèrent l'initialisation des structures, la duplication de chaînes, la gestion des tableaux et l'analyse de chaînes.
-- Fonctions d'erreur : `error_exit`, `print_error`, et les helpers associés formalisent la sortie en cas d'erreur, libèrent la mémoire et affichent un message explicite.
+## Instructions
 
-## Déroulement du parsing et de la validation
+```sh
+# Download libraries
+git submodule update --init --recursive
 
-1. Chargement initial : `main` initialise `t_cub`, définit les couleurs à `-1`, et appelle `parse_args`.
-2. Lecture du fichier : `parse_file` lit chaque ligne. S'il s'agit d'une ligne de configuration, elle est envoyée à `parse_texture` ou `parse_color`.
-3. Analyse des textures : chaque préfixe `NO`, `SO`, `WE`, `EA` est vérifié. Si un fichier est manquant, si le paramètre est absent, ou si la ligne est mal formée, une erreur précise est déclenchée.
-4. Analyse des couleurs : les lignes `F` et `C` sont séparées par des virgules, chaque composante est vérifiée. Les valeurs hors plage, les composants manquants ou les formats incorrects produisent un message d'erreur spécifique.
-5. Lecture de la carte : dès que le parser détecte le début de la carte, toutes les lignes suivantes sont considérées comme carte. Les lignes vides interrompent la lecture et déclenchent une vérification de cohérence.
-6. Normalisation : la carte est convertie en tableau rectangulaire avec des espaces pour les cellules hors carte, afin de simplifier les vérifications de fermeture.
-7. Vérification de la carte : `check_map` parcourt la carte et vérifie que chaque case non vide est entourée de murs ou d'autres cases valides. Si une fuite est détectée, une erreur spécifique est levée.
-8. Vérification finale : `check_elements` confirme que toutes les données obligatoires sont présentes et que la carte est valide.
+# Build
+make
 
-## Fonctionnement des messages d'erreur
+# Run with a valid scene file
+./cub3D <path/to/scene.cub>
+```
 
-- Chaque erreur est accompagnée d'un message explicite : texture manquante, chemin invalide, couleur mal formatée, carte non fermée, caractère inconnu, ou position de départ incorrecte.
-- Les messages incluent souvent le préfixe invalide (`NO`, `SO`, `WE`, `EA`, `F`, `C`) ou précisent la ligne de carte concernée.
-- Les erreurs de parsing interrompent immédiatement la lecture du fichier et quittent proprement en libérant la mémoire allouée.
-- Les erreurs de validation sont signalées après la lecture complète de la carte, afin de garantir que tous les éléments sont présents avant de valider la cohérence.
-- Ce système permet aux développeurs de localiser rapidement l'origine d'un problème dans le fichier de configuration et aux évaluateurs de vérifier les conditions d'erreur attendues.
+### Controls:
+
+- `W/S/A/D` move
+- `Left/Right` rotate
+- `Mouse` rotate (if toggled on)
+- `M` toggle mouse on/off
+- `ESC` quit
+
+### Scene file
+
+A scene file must have:
+- a `.cub` extension
+- 4 wall textures (`NO/SO/WE/EA` + path to an `.xpm` file)
+- 2 colors for the floor (`F`) and ceiling (`C`) listed as `R,G,B` (range 0-255)
+- A map (`1` = wall, `0` = empty space, `N/S/W/E` = player spawn + orientation)
+
+Note that:
+- The map must be the last element of the scene file
+- The map must be closed contiguous
+- Except for the map, elements can be specified in any order, with or without line breaks
+
+```sh
+NO ./textures/north.xpm
+SO ./textures/south.xpm
+WE ./textures/west.xpm
+EA ./textures/east.xpm
+
+F 220,100,0
+C 50,120,200
+
+  111111
+  100001
+11100111
+101S01
+100001
+111111
+```
+
+## Architecture
+
+<details>
+<summary>See more...</summary>
+
+### Structure
+
+```sh
+.
+├── include/
+├── libft/          # In-house C library
+├── Makefile
+├── scenes/         # Example scenes (.cub)
+├── minilibx-linux/ # 42's graphics library (Linux variant)
+├── minilibx-macos/ # 42's graphics library (MacOS variant)
+├── README.md
+├── src/
+│   ├── controls/   # Input: keyboard/mouse hooks, movement + collision
+│   ├── engine/     # Raycasting & drawing: DDA, projection, texturing, minimap
+│   ├── main.c
+│   ├── parsing/    # .cub validation: read scene & parse textures, colors & map
+│   ├── setup/      # Lifecycle & resources: init, teardown, texture loading, and player spawn
+│   └── utils/      # Shared helpers (error reporting & cleanup)
+└── textures/       # Wall textures (.xpm)
+```
+
+### Parsing pipeline (`parse_file`)
+
+1. `read_file`       single open, GNL into a linked list, then a char** of lines.
+2. `parse_textures`  collect NO/SO/WE/EA paths; reject duplicates or missing ones.
+3. `parse_colors`    F and C as three channels, each in 0-255, overflow-safe.
+4. `parse_map`       find the map block, reject invalid chars / inner blank lines, then copy it into the grid.
+5. `verify_map`      exactly one spawn (extracted into the player, its cell reset to '0'), and the map must be closed (every floor cell has a non-void neighbor on all 4 sides).
+
+### Frame pipeline (`render_frame`)
+
+Drawn only when the player state changed (dirty flag). Then:
+
+1. Fill ceiling (top half) and floor (bottom half).
+2. `cast_ray` per screen column x:
+   - `init_ray`      camera_x in [-1, 1]; ray = dir + plane * camera_x; delta dists.
+   - `run_dda`       walk the grid border to border until a '1' is hit; record side.
+   - `set_perp_dist` distance to the camera plane (side_dist - delta), not Euclidean.
+   - `set_wall_x`    fractional position where the ray meets the wall face.
+   - `set_column`    wall height = HEIGHT / perp_dist, clamped to the screen.
+   - `draw_column`   pick the face texture from side + ray sign, sample top to bottom.
+3. Draw the minimap, then blit the frame in a single call.
+
+### Movement
+
+Input hooks only set flags; `update_player` reads them each frame. Collision is per-axis (slide along walls). Rotation (keys and mouse) applies a 2D rotation matrix to both the direction and camera-plane vectors so the FOV stays correct.
+
+### Conventions
+
+- Grid coordinates: x = column, y = row, accessed as map[y][x]
+- `t_cub` holds all game state
+- `t_img` is reused for the frame and textures
+
+</details>
+
+## Resources
+
+### Minilibx
+
+- [Minilibx tutorial](https://harm-smits.github.io/42docs/libs/minilibx)
+- [Manipulate an MLX image](https://medium.com/@efinda/at-least-i-know-how-to-manipulate-an-mlx-image-%EF%B8%8F-c2a74ff7b0e5)
+- [Understanding the minilibx (by Oceano)](https://medium.com/@jalal92/understanding-the-minilibx-a-practical-dive-into-x-window-programming-api-in-c-cb8a6f72bec3)
+
+### Raycasting engine
+
+- [Lodev](https://lodev.org/cgtutor/raycasting.html)
+- [Comment DOOM et Wolfenstein affichaient leurs graphismes](https://zestedesavoir.com/articles/153/comment-doom-et-wolfenstein-affichaient-leurs-graphismes/)
+
+### AI
+
+A LLM chatbot was used as a mentor to discuss design (project architecture, minilibx setup, engine implementation) and help us implement best practices.
