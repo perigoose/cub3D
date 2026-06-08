@@ -1,22 +1,50 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   verify_map.c                                       :+:      :+:    :+:   */
+/*   check_map.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: csimonne <csimonne@student.s19.be>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/18 22:59:52 by csimonne          #+#    #+#             */
-/*   Updated: 2026/05/28 11:57:20 by lrussier         ###   ########.fr       */
+/*   Updated: 2026/06/08 19:06:36 by lrussier         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
 
+static int	locate_player(char **map, int *px, int *py)
+{
+	int	x;
+	int	y;
+	int	count;
+
+	count = 0;
+	y = -1;
+	while (map[++y])
+	{
+		x = -1;
+		while (map[y][++x])
+		{
+			if (ft_strchr("NSWE", map[y][x]))
+			{
+				*px = x;
+				*py = y;
+				count++;
+			}
+		}
+	}
+	if (count == 0)
+		return (error("Map: no player in map"));
+	if (count > 1)
+		return (error("Map: more than 1 player in map"));
+	return (1);
+}
+
 static int	is_void(char **map, int x, int y)
 {
 	if (x < 0 || y < 0)
 		return (1);
-	if (x >= (int)ft_strlen(map[y]) || !map[y])
+	if (!map[y] || x >= (int)ft_strlen(map[y]))
 		return (1);
 	return (map[y][x] == ' ' || map[y][x] == '\n');
 }
@@ -46,35 +74,7 @@ static int	is_map_closed(char **map)
 	return (1);
 }
 
-static int	locate_player(char **map, int *px, int *py)
-{
-	int	x;
-	int	y;
-	int	count;
-
-	count = 0;
-	y = -1;
-	while (map[++y])
-	{
-		x = 0;
-		while (map[y][++x])
-		{
-			if (ft_strchr("NSWE", map[y][x]))
-			{
-				*px = x;
-				*py = y;
-				count++;
-			}
-		}
-	}
-	if (count == 0)
-		return (error("Map: no player in map"));
-	if (count > 1)
-		return (error("Map: more than 1 player in map"));
-	return (1);
-}
-
-int	verify_map(t_cub *cub)
+int	check_map(t_cub *cub)
 {
 	int		x;
 	int		y;

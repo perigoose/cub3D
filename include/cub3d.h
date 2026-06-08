@@ -229,6 +229,12 @@ void	draw_column(t_cub *cub, int x, t_ray *ray);
 /*     parsing     */
 /* *************** */
 
+// check_lines.c
+int		check_lines(char **lines);
+
+// check_map.c
+int		check_map(t_cub *cub);
+
 // parse_colors.c
 int		parse_colors(t_cub *cub, char **lines);
 
@@ -236,6 +242,8 @@ int		parse_colors(t_cub *cub, char **lines);
 int		parse_file(t_cub *cub, char *path);
 
 // parse_map.c
+int		is_blank_line(const char *line);
+int		is_map_row(const char *line);
 int		parse_map(t_cub *cub, char **lines);
 
 // parse_textures.c
@@ -243,9 +251,6 @@ int		parse_textures(t_cub *cub, char **lines);
 
 // read_file.c
 char	**read_file(char *path);
-
-// verify_map.c
-int		verify_map(t_cub *cub);
 
 /* ************* */
 /*     setup     */

@@ -30,7 +30,7 @@ static int	is_filename_valid(char *path)
 	basename = get_basename(path);
 	len = ft_strlen(basename);
 	if (len < 5 || ft_strncmp(basename + len - 4, ".cub", 4))
-		return (error("File: invalid filename (must be <*.cub>)"));
+		return (error("Invalid filename (must be <*.cub>)"));
 	return (1);
 }
 
@@ -43,10 +43,11 @@ int	parse_file(t_cub *cub, char *path)
 	lines = read_file(path);
 	if (!lines)
 		return (0);
-	if (!parse_textures(cub, lines)
+	if (!check_lines(lines)
+		|| !parse_textures(cub, lines)
 		|| !parse_colors(cub, lines)
 		|| !parse_map(cub, lines)
-		|| !verify_map(cub))
+		|| !check_map(cub))
 		return (ft_arrfree(lines), 0);
 	ft_arrfree(lines);
 	return (1);

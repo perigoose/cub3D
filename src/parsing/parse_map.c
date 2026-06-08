@@ -12,7 +12,7 @@
 
 #include "cub3d.h"
 
-static int	is_map_row(const char *line)
+int	is_map_row(const char *line)
 {
 	int	i;
 	int	has_content;
@@ -30,7 +30,7 @@ static int	is_map_row(const char *line)
 	return (has_content);
 }
 
-static int	is_blank_line(const char *line)
+int	is_blank_line(const char *line)
 {
 	int	i;
 
