@@ -76,4 +76,3 @@ void	run_dda(t_ray *ray, char **map)
 			hit = 1;
 	}
 }
-

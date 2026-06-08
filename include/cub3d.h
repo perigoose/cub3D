@@ -32,6 +32,9 @@
 # define HEIGHT 700
 # define WIDTH 1000
 
+// Camera plane half-length (~66 deg FOV)
+# define PLANE_LEN 0.66
+
 // Speed
 # define MOVE_SPEED 0.05
 # define ROT_SPEED 0.03
@@ -201,7 +204,6 @@ typedef struct s_cub
 int		on_keydown(int keycode, t_cub *cub);
 int		on_keyup(int keycode, t_cub *cub);
 int		on_mouse(int x, int y, t_cub *cub);
-
 
 // dda.c
 void	run_dda(t_ray *ray, char **map);

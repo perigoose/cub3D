@@ -38,14 +38,11 @@ static int	state_changed(t_cub *cub)
 		|| cub->need_redraw);
 }
 
-int	render_frame(t_cub *cub)
+static void	draw_background(t_cub *cub)
 {
 	int	x;
 	int	y;
 
-	if (!state_changed(cub))
-		return (0);
-	update_player(cub);
 	y = 0;
 	while (y < HEIGHT)
 	{
@@ -60,6 +57,16 @@ int	render_frame(t_cub *cub)
 		}
 		y++;
 	}
+}
+
+int	render_frame(t_cub *cub)
+{
+	int	x;
+
+	if (!state_changed(cub))
+		return (0);
+	update_player(cub);
+	draw_background(cub);
 	x = 0;
 	while (x < WIDTH)
 		cast_ray(cub, x++);
