@@ -29,11 +29,22 @@ static int	rgb_to_int(const int rgb[3])
 	return (rgb[R] << 16 | rgb[G] << 8 | rgb[B]);
 }
 
+static int	state_changed(t_cub *cub)
+{
+	t_keys	*k;
+
+	k = &cub->keys;
+	return (k->w || k->s || k->a || k->d || k->left || k->right
+		|| cub->need_redraw);
+}
+
 int	render_frame(t_cub *cub)
 {
 	int	x;
 	int	y;
 
+	if (!state_changed(cub))
+		return (0);
 	update_player(cub);
 	y = 0;
 	while (y < HEIGHT)
@@ -54,5 +65,6 @@ int	render_frame(t_cub *cub)
 		cast_ray(cub, x++);
 	draw_minimap(cub);
 	mlx_put_image_to_window(cub->mlx, cub->win, cub->frame.ptr, 0, 0);
+	cub->need_redraw = 0;
 	return (1);
 }

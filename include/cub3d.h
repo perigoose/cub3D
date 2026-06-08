@@ -186,6 +186,7 @@ typedef struct s_cub
 	int			mouse_on;
 	int			minimap_x;
 	int			minimap_y;
+	int			need_redraw;
 }	t_cub;
 
 /* ***************************** */

@@ -34,6 +34,7 @@ void	game_init(t_cub *cub)
 			&cub->frame.bpp, &cub->frame.line_len, &cub->frame.endian);
 	if (!load_textures(cub))
 		game_close(cub, 1);
+	cub->need_redraw = 1;
 }
 
 void	game_run(t_cub *cub)
