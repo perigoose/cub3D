@@ -35,7 +35,7 @@ int	is_blank_line(const char *line)
 	int	i;
 
 	i = 0;
-	while (ft_strchr(" \t\n", line[i]))
+	while (line[i] == ' ' || line[i] == '\t' || line[i] == '\n')
 		i++;
 	return (line[i] == '\0');
 }

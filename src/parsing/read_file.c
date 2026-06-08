@@ -38,7 +38,7 @@ static int	read_lines(int fd, t_list **lst)
 
 	line = get_next_line(fd);
 	if (!line)
-		return (error("File: empty file"));
+		return (error("File: file is empty or a directory"));
 	while (line)
 	{
 		node = ft_lstnew(line);

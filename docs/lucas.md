@@ -10,22 +10,25 @@
 
 ## Prio 1
 
-- [ ] Review everything
-- [ ] Test: Linux
-- [ ] Test: Valgrind
-- [ ] Test: All scenes (+ cleanup scenes)
+- [ ] Test: All error messages
+    - [x] Invalid characters (or tabs) in map
+    - [x] Invalid characters in rgb
+    - [x] Duplicated colors
+    - [x] Duplicated textures
+    - [x] Invalid texture paths
+    - [x] Undesired lines
+- [ ] Test: Cleanup scenes
+- [ ] Makefile: Fix relinking
 
 ## Prio 2
 
-- [ ] Parsing: remaining comments
-- [ ] Parsing: Check for invalid texture paths? (currently just returns 1, no error message)
-- [ ] Parsing: Reject undesired lines (specs not a valid texture, color or map)
-- [ ] Parsing: Cleanup Error messages
-- [ ] Makefile: Fix relinking
-- [ ] Finish fixing tearing
+- [ ] Review everything
+- [ ] Test: Valgrind (test all errrors)
+- [ ] Test: Linux
 
 ## Prio 3
 
 - [ ] Evaluation: cleanup repo, last TODOs, README (final pass esp. architecture + add gif), norminette
+- [ ] Finish fixing tearing
 - [ ] Minilibx: Check repairs needed to be done on MacOS (cf. Slack) - might already be done?
 - [ ] Check slack threads

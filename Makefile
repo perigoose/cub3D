@@ -86,15 +86,15 @@ debug:
 clean:
 	@printf "\033[1;31mclean\033[m\n"
 	$(RM) -r $(OBJ_DIR)
-	@printf "\033[1;33mclean libft\033[m\n"
+	@printf "\033[1;31mclean libft\033[m\n"
 	$(MAKE) -C $(LIBFT_DIR) clean --silent
-	@printf "\033[1;33mclean minilibx\033[m\n"
+	@printf "\033[1;31mclean minilibx\033[m\n"
 	$(MAKE) -C $(MLX_DIR) clean --silent
 
 fclean: clean
 	@printf "\033[1;31mfclean\033[m\n"
 	$(RM) -r $(NAME)
-	@printf "\033[1;33mfclean libft\033[m\n"
+	@printf "\033[1;31mfclean libft\033[m\n"
 	$(MAKE) -C $(LIBFT_DIR) fclean --silent
 
 re: fclean all

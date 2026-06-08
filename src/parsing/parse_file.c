@@ -30,7 +30,7 @@ static int	is_filename_valid(char *path)
 	basename = get_basename(path);
 	len = ft_strlen(basename);
 	if (len < 5 || ft_strncmp(basename + len - 4, ".cub", 4))
-		return (error("Invalid filename (must be <*.cub>)"));
+		return (error("File: invalid filename (must be <*.cub>)"));
 	return (1);
 }
 

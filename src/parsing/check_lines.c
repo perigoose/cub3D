@@ -14,12 +14,12 @@
 
 static int	is_element(const char *line)
 {
-	return (!ft_strncmp(line, "NO ", 3)
+	return (!(!ft_strncmp(line, "NO ", 3)
 		|| !ft_strncmp(line, "SO ", 3)
 		|| !ft_strncmp(line, "WE ", 3)
 		|| !ft_strncmp(line, "EA ", 3)
 		|| !ft_strncmp(line, "F ", 2)
-		|| !ft_strncmp(line, "C ", 2));
+		|| !ft_strncmp(line, "C ", 2)));
 }
 
 int	check_lines(char **lines)
@@ -32,7 +32,7 @@ int	check_lines(char **lines)
 		if (!is_blank_line(lines[i])
 			&& !is_map_row(lines[i])
 			&& !is_element(lines[i]))
-			return (error("Unknown line in file"));
+			return (error("File: Unknown line in file"));
 		i++;
 	}
 	return (1);

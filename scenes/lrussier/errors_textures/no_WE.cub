@@ -1,0 +1,12 @@
+EA textures/east.xpm
+SO textures/south.xpm
+NO textures/north.xpm
+
+F 180,40,50
+C 40,50,255
+
+11111
+1N001
+10101
+10001
+11111
