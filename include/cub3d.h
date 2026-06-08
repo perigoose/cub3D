@@ -202,6 +202,11 @@ int		on_keydown(int keycode, t_cub *cub);
 int		on_keyup(int keycode, t_cub *cub);
 int		on_mouse(int x, int y, t_cub *cub);
 
+
+// dda.c
+void	run_dda(t_ray *ray, char **map);
+void	init_ray(t_ray *ray, t_player *p, int x);
+
 // game_init.c
 void	game_run(t_cub *cub);
 
@@ -220,7 +225,7 @@ void	rotate(t_player *p, double a);
 void	update_player(t_cub *cub);
 
 // player_init.c
-void	set_player(t_player *p, int row, int col, char c);
+void	set_player(t_player *p, int x, int y, char c);
 
 // raycast.c
 void	cast_ray(t_cub *cub, int x);
@@ -242,6 +247,21 @@ int		file_name_and_validity_check(int argc, char *path);
 
 // parse_file.c
 int		parse_file(t_cub *cub, char *path);
+
+// parse_colors.c
+int		parse_colors(t_cub *cub, char **lines);
+
+// parse_map.c
+int		parse_map(t_cub *cub, char **lines);
+
+// parse_textures.c
+int		parse_textures(t_cub *cub, char **lines);
+
+// read_file.c
+char	**read_file(char *path);
+
+// verify_map.c
+int		verify_map(t_cub *cub);
 
 /* ************* */
 /*     utils     */

@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "parsing.h"
+#include "cub3d.h"
 
 static int	store_path(t_cub *cub, t_dir dir, const char *prefix, char *line)
 {
