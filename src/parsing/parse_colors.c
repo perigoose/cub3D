@@ -28,6 +28,8 @@ static int	parse_channel(const char **str)
 			return (-1);
 		(*str)++;
 	}
+	if (**str && !ft_isinset(**str, ", \t"))
+		return (-1);
 	return (n);
 }
 

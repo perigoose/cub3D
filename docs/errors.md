@@ -20,15 +20,20 @@
 - [x] Not an xpm (`not_xpm_NO.cub`)
 
 ## Colors
-- [ ] F or C missing
-- [ ] Duplicate F
-- [ ] Out of range: F 256,0,0 / F -1,0,0
-- [ ] Too few: F 1,2
-- [ ] Too many: F 1,2,3,4
-- [ ] Non-numeric: F a,b,c / F 1,x,3
-- [ ] Float: F 1.5,2,3
-- [ ] No commas: F 1 2 3
-- [ ] Trailing junk: F 1,2,3 hello
+- [x] Duplicate C (`dup_C.cub`)
+- [x] Duplicate F (`dup_F.cub`)
+- [x] Missing C (`missing_C.cub`)
+- [x] Missing F (`missing_F.cub`)
+- [x] Out of range: 256 (`out_of_range_256.cub`)
+- [x] Out of range: negative (`out_of_range_negative.cub`)
+- [x] Too few colors (`too_few.cub`)
+- [x] Too many colors (`too_many.cub`)
+- [x] Non-numeric: a (`non_numeric_a.cub`)
+- [x] Non-numeric: 1a (`non_numeric_1a.cub`)
+- [x] Non-numeric: a1 (`non_numeric_a1.cub`)
+- [x] Float (`float.cub`)
+- [x] No commas (`no_commas.cub`)
+- [x] Trailing junk (`trailing_junk.cub`)
 
 ## Map
 - [ ] No map at all
