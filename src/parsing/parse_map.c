@@ -21,9 +21,9 @@ int	is_map_row(const char *line)
 	has_content = 0;
 	while (line[i])
 	{
-		if (!ft_strchr(" 01NSWE\t\n", line[i]))
+		if (!ft_isinset(line[i], "01NSWE \t\n"))
 			return (0);
-		if (!ft_strchr(" \t\n", line[i]))
+		if (!ft_isinset(line[i], " \t\n"))
 			has_content = 1;
 		i++;
 	}
@@ -35,7 +35,7 @@ int	is_blank_line(const char *line)
 	int	i;
 
 	i = 0;
-	while (line[i] == ' ' || line[i] == '\t' || line[i] == '\n')
+	while (ft_isinset(line[i], " \t\n"))
 		i++;
 	return (line[i] == '\0');
 }
@@ -69,6 +69,7 @@ static int	validate_map_block(char **lines, int start, int end)
 	{
 		if (is_blank_line(lines[start]))
 			return (error("Map: empty line inside map"));
+		// TODO: Do we check only the 1st tab, or all of them ?
 		if (ft_strchr(lines[start], '\t'))
 			return (error("Map: tabs not allowed in maps (use spaces)"));
 		if (!is_map_row(lines[start]))

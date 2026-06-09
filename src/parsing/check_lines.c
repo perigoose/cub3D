@@ -14,12 +14,12 @@
 
 static int	is_element(const char *line)
 {
-	return (!(!ft_strncmp(line, "NO ", 3)
-		|| !ft_strncmp(line, "SO ", 3)
-		|| !ft_strncmp(line, "WE ", 3)
-		|| !ft_strncmp(line, "EA ", 3)
-		|| !ft_strncmp(line, "F ", 2)
-		|| !ft_strncmp(line, "C ", 2)));
+	return (is_id(line, "NO", 2)
+		|| is_id(line, "SO", 2)
+		|| is_id(line, "WE", 2)
+		|| is_id(line, "EA", 2)
+		|| is_id(line, "F", 1)
+		|| is_id(line, "C", 1));
 }
 
 int	check_lines(char **lines)

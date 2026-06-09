@@ -277,7 +277,10 @@ void	set_player(t_player *p, int x, int y, char c);
 int		error(char *message);
 int		error_sys(char *ctx);
 
-// error.c
+// free.c
 void	free_cub(t_cub *cub);
+
+// is_id.c
+int		is_id(const char *line, const char *id, size_t len);
 
 #endif

@@ -16,12 +16,12 @@ static int	parse_channel(const char **str)
 {
 	int	n;
 
-	while (**str == ' ' || **str == '\t')
+	while (ft_isinset(**str, " \t"))
 		(*str)++;
-	if (**str < '0' || **str > '9')
+	if (!ft_isdigit(**str))
 		return (-1);
 	n = 0;
-	while (**str >= '0' && **str <= '9')
+	while (ft_isdigit(**str))
 	{
 		n = n * 10 + **str - '0';
 		if (n > 255)
@@ -41,11 +41,15 @@ static int	parse_rgb(const char *str, int rgb[3])
 		rgb[i] = parse_channel(&str);
 		if (rgb[i] < 0)
 			return (error("Color: color channel must be in range 0-255"));
-		while (*str == ' ' || *str == '\t')
+		while (ft_isinset(*str, " \t"))
 			str++;
+		if (i < 2)
+		{
+			if (*str != ',')
+				return (error("Color: missing comma"));
+			str++;
+		}
 		i++;
-		if (i < 3 && *str++ != ',')
-			return (error("Color: missing comma"));
 	}
 	if (*str && *str != '\n')
 		return (error("Color: unexpected characters after RGB"));
@@ -54,13 +58,13 @@ static int	parse_rgb(const char *str, int rgb[3])
 
 static int	store_color(t_cub *cub, int seen[2], const char *line)
 {
-	if (!ft_strncmp(line, "F ", 2))
+	if (is_id(line, "F", 1))
 	{
 		if (seen[0]++)
 			return (error("Color: duplicate floor color"));
 		return (parse_rgb(line + 2, cub->floor_color));
 	}
-	if (!ft_strncmp(line, "C ", 2))
+	if (is_id(line, "C", 1))
 	{
 		if (seen[1]++)
 			return (error("Color: duplicate ceiling color"));

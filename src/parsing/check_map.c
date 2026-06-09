@@ -25,7 +25,7 @@ static int	locate_player(char **map, int *px, int *py)
 		x = -1;
 		while (map[y][++x])
 		{
-			if (ft_strchr("NSWE", map[y][x]))
+			if (ft_isinset(map[y][x], "NSWE"))
 			{
 				*px = x;
 				*py = y;
@@ -46,7 +46,7 @@ static int	is_void(char **map, int x, int y)
 		return (1);
 	if (!map[y] || x >= (int)ft_strlen(map[y]))
 		return (1);
-	return (map[y][x] == ' ' || map[y][x] == '\n');
+	return (ft_isinset(map[y][x], " \n"));
 }
 
 // Closed iff every floor cell ('0') has non-void neighbors on all 4 sides
