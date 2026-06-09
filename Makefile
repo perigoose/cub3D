@@ -7,7 +7,7 @@ NAME := cub3D
 
 # Toolchain
 CC := cc
-CFLAGS := -Wall -Wextra -Werror
+CFLAGS := -Wall -Wextra -Werror -std=c99
 ifdef DEBUG
 	CFLAGS += -g
 endif
