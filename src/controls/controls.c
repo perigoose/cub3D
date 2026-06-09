@@ -1,5 +1,15 @@
 #include "cub3d.h"
 
+// TODO: remove before evaluation
+
+#ifdef __APPLE__
+# define MOUSE_MOVE(cub, x, y) mlx_mouse_move((cub)->win, (x), (y))
+#elif __linux__
+# define MOUSE_MOVE(cub, x, y) mlx_mouse_move((cub)->mlx, (cub)->win, (x), (y))
+#else
+# error "Unsupported OS"
+#endif
+
 int	on_keydown(int keycode, t_cub *cub)
 {
 	if (keycode == KEY_ESC)
@@ -53,7 +63,7 @@ int	on_mouse(int x, int y, t_cub *cub)
 	{
 		rotate(&cub->player, dx * MOUSE_SENS);
 		cub->need_redraw = 1;
-		mlx_mouse_move(cub->win, WIDTH / 2, HEIGHT / 2);
+		MOUSE_MOVE(cub, WIDTH / 2, HEIGHT / 2);
 	}
 	return (0);
 }
