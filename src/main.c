@@ -11,37 +11,17 @@
 /* ************************************************************************** */
 
 #include "cub3d.h"
-#include <stdio.h>
+#include "libft.h"
 
-void print_debugg(t_cub map_data)
+int	main(int argc, char **argv)
 {
-	int		i;
-	i = 0;
+	t_cub	cub;
 
-	ft_printf("NO : %sSO : %sWE : %sEA : %s\n",
-	map_data.no_texture, map_data.so_texture,
-	map_data.we_texture, map_data.ea_texture);
-	ft_printf("Floor : %d, %d, %d\nCeiling : %d, %d, %d\n\n",
-	map_data.floor_color[0], map_data.floor_color[1],
-	map_data.floor_color[2], map_data.ceiling_color[0],
-	map_data.ceiling_color[1], map_data.ceiling_color[2]);
-	while (map_data.map[i])
-		ft_printf("%s", map_data.map[i++]);
-}
-int	main(int ac, char **av)
-{
-	t_cub	map_data;
-
-	ft_bzero(&map_data, sizeof(t_cub));
-	ft_memset(map_data.floor_color, -1, sizeof(int) * 3);
-	ft_memset(map_data.ceiling_color, -1, sizeof(int) * 3);
-	if (file_name_and_validity_check(ac, av))
-		return (1);
-	if (!parse_file(&map_data, av[1]))
-		return (free_cub_struct(&map_data), 1);
-	print_debugg(map_data);
-	free_cub_struct(&map_data);
+	if (argc != 2)
+		return (error("Usage: ./cub3D <path/to/scene.cub>"), 1);
+	ft_bzero(&cub, sizeof(t_cub));
+	if (!parse_file(&cub, argv[1]))
+		return (free_cub(&cub), 1);
+	game_run(&cub);
 	return (0);
 }
-	
-

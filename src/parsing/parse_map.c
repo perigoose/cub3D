@@ -10,87 +10,88 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "parsing.h"
+#include "cub3d.h"
 
-static int	look_for_valid_lines(char *line)
-{
-	int	i;	
-
-	i = 0;
-	if (line[0] == '\n')
-		return (0);
-	while (line[i])
-	{
-		if (line[i] && line[i] != '\n'
-			&& line[i] != ' ' && line[i] != '1'
-			&& line[i] != '0' && line[i] != 'N' && line[i] != 'S'
-			&& line[i] != 'E' && line[i] != 'W')
-		{
-			return (0);
-		}
-		i++;
-	}
-	return (1);
-}
-
-static char	**fill_in_valid_lines(char **m, char **new_m, int i, int nu_lines)
-{
-	int	y;
-
-	y = 0;
-	while (m[i] && i > 0 && look_for_valid_lines(m[i]))
-	{
-		nu_lines++;
-		i--;
-	}
-	if (m[i] && m[i][0] != '\n')
-		return (ft_arrfree(m), err_hub(14, "in <fill_in_valid_lines>"), NULL);
-	new_m = malloc(sizeof (char *) * (nu_lines + 1));
-	if (!new_m)
-		return (ft_arrfree(m), err_hub(10, "in <fill_in_valid_lines>"), NULL);
-	ft_bzero(new_m, sizeof (char *) * (nu_lines + 1));
-	while (nu_lines-- > 0)
-	{
-		new_m[y++] = ft_strdup(m[i + 1]);
-		i++;
-	}
-	return (ft_arrfree(m), new_m);
-}
-
-// Fills the map with the lines from the file,
-// then calls reorganize to remove empty lines and free them.
-static int	fill_map(char *filename, char **map, int max_lines)
+int	is_map_row(const char *line)
 {
 	int	i;
-	int	fd;
+	int	has_content;
 
 	i = 0;
-	fd = open(filename, O_RDONLY);
-	if (fd < 0)
-		return (close(fd), err_hub(11, "in " __FILE__), 0);
-	while (i < max_lines)
+	has_content = 0;
+	while (line[i])
 	{
-		map[i] = get_next_line(fd);
-		if (!map[i])
-			break ;
+		if (!ft_isinset(line[i], "01NSWE \t"))
+			return (0);
+		if (!ft_isinset(line[i], " \t"))
+			has_content = 1;
 		i++;
 	}
-	get_next_line(-1);
-	if (i < max_lines)
-		return (close(fd), err_hub(12, "in <fill_map>"), 0);
-	return (close(fd), 1);
+	return (has_content);
 }
 
-int	parse_map(t_cub *map_d, char *filename, int n_lines)
+int	is_blank_line(const char *line)
 {
-	map_d->map = malloc(sizeof(char *) * (n_lines + 1));
-	if (!map_d->map)
-		return (0);
-	ft_bzero(map_d->map, sizeof(char *) * (n_lines + 1));
-	if (!fill_map(filename, map_d->map, n_lines))
-		return (0);
-	map_d->map = fill_in_valid_lines(map_d->map, NULL, n_lines - 1, 0);
-	if (!map_d->map)
-		return (0);
+	int	i;
+
+	i = 0;
+	while (ft_isinset(line[i], " \t"))
+		i++;
+	return (line[i] == '\0');
+}
+
+static int	copy_map(t_cub *cub, char **lines, int start, int end)
+{
+	int	i;
+
+	cub->map = ft_calloc(end - start + 1, sizeof(char *));
+	if (!cub->map)
+		return (error("malloc failed"));
+	i = 0;
+	while (start < end)
+	{
+		cub->map[i] = ft_strdup(lines[start]);
+		if (!cub->map[i])
+		{
+			ft_arrfree(cub->map);
+			cub->map = NULL;
+			return (error("malloc failed"));
+		}
+		start++;
+		i++;
+	}
 	return (1);
+}
+
+static int	validate_map_block(char **lines, int start, int end)
+{
+	while (start < end)
+	{
+		if (is_blank_line(lines[start]))
+			return (error("Map: empty line inside map"));
+		if (ft_strchr(lines[start], '\t'))
+			return (error("Map: tabs not allowed in maps (use spaces)"));
+		if (!is_map_row(lines[start]))
+			return (error("Map: invalid character"));
+		start++;
+	}
+	return (1);
+}
+
+int	parse_map(t_cub *cub, char **lines)
+{
+	int	start;
+	int	end;
+
+	start = 0;
+	while (lines[start] && !is_map_row(lines[start]))
+		start++;
+	if (!lines[start])
+		return (error("Map: no map found"));
+	end = (int)ft_arrlen(lines);
+	while (end > start && is_blank_line(lines[end - 1]))
+		end--;
+	if (!validate_map_block(lines, start, end))
+		return (0);
+	return (copy_map(cub, lines, start, end));
 }
