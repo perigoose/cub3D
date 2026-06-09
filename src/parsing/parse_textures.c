@@ -1,30 +1,40 @@
-#include "parsing.h"
+#include "cub3d.h"
 
-int	parse_textures(t_cub *map_d, char *av, int fd, char *temp)
+static int	store_path(t_cub *cub, t_dir dir, const char *id, char *line)
 {
-	fd = open(av, O_RDONLY);
-	if (fd < 0)
-		return (err_hub(0, "in " __FILE__", 'open' failed."), 0);
-	while (1)
+	if (!is_id(line, id, 2))
+		return (1);
+	if (cub->tex_path[dir])
+		return (error("Textures: duplicate texture"));
+	cub->tex_path[dir] = ft_strtrim(line + 3, " \t");
+	if (!cub->tex_path[dir])
+		return (error("malloc failed"));
+	if (!*cub->tex_path[dir])
+		return (error("Textures: missing path"));
+	return (1);
+}
+
+int	parse_textures(t_cub *cub, char **lines)
+{
+	static const char	*id[4] = {"NO", "SO", "WE", "EA"};
+	int					i;
+	t_dir				dir;
+
+	i = 0;
+	while (lines[i])
 	{
-		temp = get_next_line(fd);
-		if (!temp)
-			break ;
-		if (read(fd, NULL, 0) < 0)
-			return (err_hub(12, __FILE__ " (read error)"), close(fd), 0);
-		if (ft_strncmp(temp, "NO ", 3) == 0 && !map_d->no_texture)
-			map_d->no_texture = temp;
-		else if (ft_strncmp(temp, "SO ", 3) == 0 && !map_d->so_texture)
-			map_d->so_texture = temp;
-		else if (ft_strncmp(temp, "WE ", 3) == 0 && !map_d->we_texture)
-			map_d->we_texture = temp;
-		else if (ft_strncmp(temp, "EA ", 3) == 0 && !map_d->ea_texture)
-			map_d->ea_texture = temp;
-		else
-			free(temp);
+		dir = 0;
+		while (dir < 4)
+		{
+			if (!store_path(cub, dir, id[dir], lines[i]))
+				return (0);
+			dir++;
+		}
+		i++;
 	}
-	if (!map_d->no_texture
-		|| !map_d->so_texture || !map_d->we_texture || !map_d->ea_texture)
-		return (err_hub(6, NULL), free(temp), close(fd), 0);
-	return (close(fd), 1);
+	dir = 0;
+	while (dir < 4)
+		if (!cub->tex_path[dir++])
+			return (error("Textures: missing texture"));
+	return (1);
 }

@@ -1,11 +1,11 @@
 #include "cub3d.h"
 
-void	free_cub_struct(t_cub *map)
+void	free_cub(t_cub *cub)
 {
-	free(map->no_texture);
-	free(map->so_texture);
-	free(map->we_texture);
-	free(map->ea_texture);
-	ft_arrfree(map->map);
-	ft_bzero(map, sizeof(t_cub));
+	int	i;
+
+	i = 0;
+	while (i < 4)
+		free(cub->tex_path[i++]);
+	ft_arrfree(cub->map);
 }

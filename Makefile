@@ -16,7 +16,7 @@ endif
 SRC_DIR := src
 OBJ_DIR := obj
 
-# TODO: Update before submission
+# TODO: Update before evaluation
 # Sources
 SRCS := $(shell find $(SRC_DIR) -type f -name '*.c')
 
@@ -54,7 +54,7 @@ endif
 
 INCLUDES := -Iinclude -I$(LIBFT_DIR)/include -I$(MLX_DIR)
 LDFLAGS := -L$(LIBFT_DIR) -L$(MLX_DIR)
-LIBS := -lft $(MLX_LIBS)
+LDLIBS := -lft $(MLX_LIBS)
 
 #################
 ##    RULES    ##
@@ -64,14 +64,14 @@ all: $(NAME)
 
 $(NAME): $(LIBFT) $(MLX) $(OBJS)
 	@printf "\033[1;32m[LINKING] Build %s binary\033[m\n" "$@"
-	$(CC) $(CFLAGS) $(OBJS) $(LDFLAGS) $(LIBS) -o $@
+	$(CC) $(CFLAGS) $(OBJS) $(LDFLAGS) $(LDLIBS) -o $@
 
 $(OBJ_DIR)/%.o: $(SRC_DIR)/%.c
 	@mkdir -p $(dir $@)
 	$(CC) $(CFLAGS) $(INCLUDES) -MMD -MP -c $< -o $@
 
 $(LIBFT):
-	@printf "\033[1;33mMake libft:\033[m\n"
+	@printf "\033[1;33mMake libft\033[m\n"
 	$(MAKE) -C $(LIBFT_DIR) $(if $(DEBUG),DEBUG=1) --silent
 
 $(MLX):
@@ -86,15 +86,15 @@ debug:
 clean:
 	@printf "\033[1;31mclean\033[m\n"
 	$(RM) -r $(OBJ_DIR)
-	@printf "\033[1;33mclean libft\033[m\n"
+	@printf "\033[1;31mclean libft\033[m\n"
 	$(MAKE) -C $(LIBFT_DIR) clean --silent
-	@printf "\033[1;33mclean minilibx\033[m\n"
+	@printf "\033[1;31mclean minilibx\033[m\n"
 	$(MAKE) -C $(MLX_DIR) clean --silent
 
 fclean: clean
 	@printf "\033[1;31mfclean\033[m\n"
 	$(RM) -r $(NAME)
-	@printf "\033[1;33mfclean libft\033[m\n"
+	@printf "\033[1;31mfclean libft\033[m\n"
 	$(MAKE) -C $(LIBFT_DIR) fclean --silent
 
 re: fclean all

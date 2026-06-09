@@ -1,0 +1,59 @@
+#include "cub3d.h"
+
+int	on_keydown(int keycode, t_cub *cub)
+{
+	if (keycode == KEY_ESC)
+		game_close(cub, 0);
+	else if (keycode == KEY_W)
+		cub->keys.w = 1;
+	else if (keycode == KEY_S)
+		cub->keys.s = 1;
+	else if (keycode == KEY_A)
+		cub->keys.a = 1;
+	else if (keycode == KEY_D)
+		cub->keys.d = 1;
+	else if (keycode == KEY_LEFT)
+		cub->keys.left = 1;
+	else if (keycode == KEY_RIGHT)
+		cub->keys.right = 1;
+	return (0);
+}
+
+int	on_keyup(int keycode, t_cub *cub)
+{
+	if (keycode == KEY_W)
+		cub->keys.w = 0;
+	else if (keycode == KEY_S)
+		cub->keys.s = 0;
+	else if (keycode == KEY_A)
+		cub->keys.a = 0;
+	else if (keycode == KEY_D)
+		cub->keys.d = 0;
+	else if (keycode == KEY_LEFT)
+		cub->keys.left = 0;
+	else if (keycode == KEY_RIGHT)
+		cub->keys.right = 0;
+	else if (keycode == KEY_M)
+		cub->mouse_on = !cub->mouse_on;
+	return (0);
+}
+
+// Rotates by horizontal offset from window center, then recenters the
+// cursor so it never escapes the window. The recenter fires another motion
+// event with dx=0, which is a harmless no-op (no infinite loop).
+int	on_mouse(int x, int y, t_cub *cub)
+{
+	int	dx;
+
+	(void)y;
+	if (!cub->mouse_on)
+		return (0);
+	dx = x - WIDTH / 2;
+	if (dx != 0)
+	{
+		rotate(&cub->player, dx * MOUSE_SENS);
+		cub->need_redraw = 1;
+		mlx_mouse_move(cub->win, WIDTH / 2, HEIGHT / 2);
+	}
+	return (0);
+}

@@ -1,104 +1,85 @@
-#include "parsing.h"
+#include "cub3d.h"
 
-static int	final_check_for_errors(t_cub *map_d, t_parse_colors *p)
+static int	parse_channel(const char **str)
 {
-	if (p->counterf == 0 || p->counterc == 0)
-		return (err_hub(7, NULL), 0);
-	if (map_d->floor_color[0] == -1 || map_d->floor_color[1] == -1
-		|| map_d->floor_color[2] == -1 || map_d->ceiling_color[0] == -1
-		|| map_d->ceiling_color[1] == -1 || map_d->ceiling_color[2] == -1)
-		return (err_hub(7, NULL), 0);
-	return (1);
+	int	n;
+
+	while (ft_isinset(**str, " \t"))
+		(*str)++;
+	if (!ft_isdigit(**str))
+		return (-1);
+	n = 0;
+	while (ft_isdigit(**str))
+	{
+		n = n * 10 + **str - '0';
+		if (n > 255)
+			return (-1);
+		(*str)++;
+	}
+	if (**str && !ft_isinset(**str, ", \t"))
+		return (-1);
+	return (n);
 }
 
-static int	parse_string_to_ints(char *temp, int *result)
+static int	parse_rgb(const char *str, int rgb[3])
 {
 	int	i;
-	int	y;
 
 	i = 0;
-	y = 0;
-	while (temp[i] && y < 3)
-	{
-		while (temp[i] && (temp[i] < '0' || temp[i] > '9'))
-		{
-			if (temp[i] == '-')
-				return (err_hub(16, "in " __FILE__ " "), 0);
-			i++;
-		}
-		if (!temp[i])
-			break ;
-		result[y] = 0;
-		while (temp[i] >= '0' && temp[i] <= '9')
-		{
-			result[y] = result[y] * 10 + (temp[i] - '0');
-			i++;
-		}
-		y++;
-	}
-	return (1);
-}
-
-static int	convert_str_to_int(char *temp, int *x_color)
-{
-	int		i;
-	char	*error_msg;
-
-	error_msg = "in " __FILE__ " "
-		"<convert_str_to_int>: invalid color value, "
-		"not an int or out of range (0-255).";
-	i = 0;
-	if (!parse_string_to_ints(temp, x_color))
-		return (0);
 	while (i < 3)
 	{
-		if (x_color[i] < 0 || x_color[i] > 255)
-			return (err_hub(0, error_msg), 0);
+		rgb[i] = parse_channel(&str);
+		if (rgb[i] < 0)
+			return (error("Color: channel must be an int in range 0-255"));
+		while (ft_isinset(*str, " \t"))
+			str++;
+		if (i < 2)
+		{
+			if (*str != ',')
+				return (error("Color: missing comma"));
+			str++;
+		}
 		i++;
 	}
+	if (*str)
+		return (error("Color: unexpected characters after RGB"));
 	return (1);
 }
 
-static int	floor_or_ceiling(t_parse_colors *p, t_cub *map_d)
+static int	store_color(t_cub *cub, int seen[2], const char *line)
 {
-	if (ft_strncmp(p->temp, "F ", 2) == 0 && p->counterf == 0)
+	if (is_id(line, "F", 1))
 	{
-		if (!convert_str_to_int(p->temp, map_d->floor_color))
-			return (0);
-		p->counterf = 1;
+		if (seen[0]++)
+			return (error("Color: duplicate floor color"));
+		return (parse_rgb(line + 2, cub->floor_color));
 	}
-	else if (ft_strncmp(p->temp, "C ", 2) == 0 && p->counterc == 0)
+	if (is_id(line, "C", 1))
 	{
-		if (!convert_str_to_int(p->temp, map_d->ceiling_color))
-			return (0);
-		p->counterc = 1;
+		if (seen[1]++)
+			return (error("Color: duplicate ceiling color"));
+		return (parse_rgb(line + 2, cub->ceiling_color));
 	}
 	return (1);
 }
 
-int	parse_colors(t_cub *map_d, char *av, int fd)
+int	parse_colors(t_cub *cub, char **lines)
 {
-	t_parse_colors	p;
+	int	seen[2];
+	int	i;
 
-	ft_bzero(&p, sizeof(t_parse_colors));
-	fd = open(av, O_RDONLY);
-	if (fd < 0)
-		return (err_hub(0, "in " __FILE__ ",'open' failed."), 0);
-	while (1)
+	seen[0] = 0;
+	seen[1] = 0;
+	i = 0;
+	while (lines[i])
 	{
-		p.temp = get_next_line(fd);
-		if (!p.temp)
-			break ;
-		if (!floor_or_ceiling(&p, map_d))
-		{
-			free(p.temp);
-			get_next_line(-1);
-			close(fd);
+		if (!store_color(cub, seen, lines[i]))
 			return (0);
-		}
-		free(p.temp);
+		i++;
 	}
-	if (!final_check_for_errors(map_d, &p))
-		return (close(fd), 0);
-	return (close(fd), 1);
+	if (!seen[0])
+		return (error("Color: missing floor color"));
+	if (!seen[1])
+		return (error("Color: missing ceiling color"));
+	return (1);
 }
