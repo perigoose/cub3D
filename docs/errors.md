@@ -36,17 +36,16 @@
 - [x] Trailing junk (`trailing_junk.cub`)
 
 ## Map
-- [ ] No map at all
-- [ ] Not closed: hole in a wall
-- [ ] Not closed: open edge (top / bottom / left / right)
-- [ ] Open via a space next to a 0
-- [ ] 0 player
-- [ ] 2+ players
-- [ ] Invalid char (2, X)
-- [ ] Tab in map
-- [ ] Empty line inside map
-- [ ] Map < 3 lines
-- [ ] All 4 spawns N/S/W/E -> correct face renders
+- [x] No map (`no_map.cub`)
+- [x] Not closed (`not_closed.cub`)
+- [x] 0 player (`no_player.cub`)
+- [x] 2+ players (`2_players.cub`)
+- [x] Tab in map (`tab_in_map.cub`)
+- [x] Map < 3 lines (`too_small.cub`)
+- [x] Not contiguous: horizontal split (`not_contiguous_horizontal.cub`)
+- [ ] Not contiguous: vertical split (`not_contiguous_vertical.cub`)
+- [x] Wrong character: space (`wrong_char_space.cub`)
+- [ ] Wrong character: a (`wrong_char_a.cub`)
 
 ## Valid cases that MUST pass (not wrongly rejected)
 - [ ] Jagged closed map (rows of different lengths)
