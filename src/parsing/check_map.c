@@ -46,7 +46,7 @@ static int	is_void(char **map, int x, int y)
 		return (1);
 	if (!map[y] || x >= (int)ft_strlen(map[y]))
 		return (1);
-	return (ft_isinset(map[y][x], " \n"));
+	return (map[y][x] == ' ');
 }
 
 // Closed iff every floor cell ('0') has non-void neighbors on all 4 sides

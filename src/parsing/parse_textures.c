@@ -18,7 +18,7 @@ static int	store_path(t_cub *cub, t_dir dir, const char *id, char *line)
 		return (1);
 	if (cub->tex_path[dir])
 		return (error("Textures: duplicate texture"));
-	cub->tex_path[dir] = ft_strtrim(line + 3, " \t\n");
+	cub->tex_path[dir] = ft_strtrim(line + 3, " \t");
 	if (!cub->tex_path[dir])
 		return (error("malloc failed"));
 	if (!*cub->tex_path[dir])

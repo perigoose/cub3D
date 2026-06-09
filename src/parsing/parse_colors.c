@@ -40,7 +40,7 @@ static int	parse_rgb(const char *str, int rgb[3])
 	{
 		rgb[i] = parse_channel(&str);
 		if (rgb[i] < 0)
-			return (error("Color: color channel must be in range 0-255"));
+			return (error("Color: channel must be an int in range 0-255"));
 		while (ft_isinset(*str, " \t"))
 			str++;
 		if (i < 2)
@@ -51,7 +51,7 @@ static int	parse_rgb(const char *str, int rgb[3])
 		}
 		i++;
 	}
-	if (*str && *str != '\n')
+	if (*str)
 		return (error("Color: unexpected characters after RGB"));
 	return (1);
 }

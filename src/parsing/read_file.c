@@ -15,6 +15,7 @@
 static char	**list_to_array(t_list *lst)
 {
 	char	**lines;
+	char	*newline;
 	int		i;
 
 	lines = ft_calloc(ft_lstsize(lst) + 1, sizeof(char *));
@@ -24,6 +25,9 @@ static char	**list_to_array(t_list *lst)
 	while (lst)
 	{
 		lines[i] = lst->content;
+		newline = ft_strchr(lines[i], '\n');
+		if (newline)
+			*newline = '\0';
 		lst->content = NULL;
 		lst = lst->next;
 		i++;
