@@ -43,7 +43,8 @@ static void	mlx_cleanup(t_cub *cub)
 		mlx_destroy_image(cub->mlx, cub->frame.ptr);
 	if (cub->win)
 		mlx_destroy_window(cub->mlx, cub->win);
-	destroy_display(cub->mlx);
+	if (cub->mlx)
+		destroy_display(cub->mlx);
 }
 
 int	game_close(t_cub *cub, int status)

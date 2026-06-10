@@ -5,12 +5,14 @@
 - [x] More than 2 arguments
 - [x] Nonexistent file
 - [x] No read permission
-- [x] Wrong extension (`.cub`)
-- [x] Wrong extension (`wrong_extension.cu`)
-- [x] Wrong extension (`wrong_extension.cube`)
+- [x] Wrong extension: file name too short (`.cub`)
+- [x] Wrong extension: txt (`wrong_extension.txt`)
+- [x] Wrong extension: cu (`wrong_extension.cu`)
+- [x] Wrong extension: cube (`wrong_extension.cube`)
 - [x] Directory as argument (`dir.cub`)
 - [x] Empty file (`empty.cub`)
 - [x] Empty with blank characters (`blank_chars.cub`)
+- [x] Unknown line (`unknown_line.cub`)
 
 ## Textures
 - [x] One of the 4 missing (`no_WE.cub`)
@@ -42,27 +44,7 @@
 - [x] 2+ players (`2_players.cub`)
 - [x] Tab in map (`tab_in_map.cub`)
 - [x] Map < 3 lines (`too_small.cub`)
-- [x] Not contiguous: horizontal split (`not_contiguous_horizontal.cub`)
-- [ ] Not contiguous: vertical split (`not_contiguous_vertical.cub`)
 - [x] Wrong character: space (`wrong_char_space.cub`)
-- [ ] Wrong character: a (`wrong_char_a.cub`)
-
-## Valid cases that MUST pass (not wrongly rejected)
-- [ ] Jagged closed map (rows of different lengths)
-- [ ] Valid internal spaces in a closed map
-- [ ] Width-1 corridors
-- [ ] Elements in any order (C before NO, etc.)
-- [ ] Blank lines between elements / before the map
-- [ ] Player against a wall
-
-## Unknown lines / ordering
-- [ ] Junk line before map (ZZZ, typo NOO ./x)
-- [ ] Content after the map
-- [ ] Minimal valid map -> runs
-
-## Runtime
-- [ ] ESC quits clean (no leak)
-- [ ] Window close button quits clean (no leak)
-- [ ] Collision: cannot walk through a wall
-- [ ] valgrind/leaks at launch AND on every exit (incl. error paths)
-- [ ] Leak check on partial texture load failure (texture 3/4 fails -> first 2 freed)
+- [x] Wrong character: a (`wrong_char_a.cub`) -> error message not great, but being more precise would require a big refactoring
+- [x] Horizontal split (`horizontal_split.cub`)
+- [x] Content after the map

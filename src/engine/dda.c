@@ -37,7 +37,8 @@ static void	init_steps(t_ray *ray, t_player *p)
 	}
 }
 
-// Sets ray direction + DDA step/delta for screen column `x`.
+// Sets ray direction + DDA step/delta for screen column x.
+// camera_x normalizes x so it fits on the plane.
 void	init_ray(t_ray *ray, t_player *p, int x)
 {
 	double	camera_x;
@@ -52,7 +53,8 @@ void	init_ray(t_ray *ray, t_player *p, int x)
 	init_steps(ray, p);
 }
 
-// Walks the grid border-to-border until a wall ('1') is hit.
+// Advances the ray cell by cell, always crossing the nearest grid boundary.
+// Stops when a wall is hit, recording which axis (x or y) was crossed last.
 void	run_dda(t_ray *ray, char **map)
 {
 	int	hit;

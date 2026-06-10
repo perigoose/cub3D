@@ -1,0 +1,231 @@
+
+<style>
+  #dda-root { font-family: var(--font-mono); padding: 1rem 0; }
+  .dda-controls { display: flex; align-items: center; gap: 12px; margin-top: 12px; font-size: 13px; color: var(--color-text-secondary); }
+  .dda-info { font-size: 12px; margin-top: 8px; min-height: 1.8em; text-align: center; padding: 4px 8px; border-radius: 4px; }
+</style>
+<h2 class="sr-only">DDA algorithm step-by-step: ray crossing X and Y grid boundaries one at a time until hitting a wall.</h2>
+<div id="dda-root">
+  <svg id="dda-canvas" width="100%" viewBox="0 0 680 400" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </marker>
+    </defs>
+    <g id="grid-layer"></g>
+    <g id="hit-layer"></g>
+    <g id="cross-layer"></g>
+    <g id="ray-layer"></g>
+    <g id="player-layer"></g>
+    <g id="legend-layer"></g>
+  </svg>
+  <div class="dda-controls">
+    <button id="btn-prev">&#8592; Prev</button>
+    <button id="btn-next">Next &#8594;</button>
+    <span id="step-label" style="flex:1;text-align:center;font-weight:500;color:var(--color-text-primary)"></span>
+    <button id="btn-reset">Reset</button>
+  </div>
+  <div class="dda-info" id="dda-info"></div>
+</div>
+<script>
+(function() {
+  const COLS = 9, ROWS = 7;
+  const OX = 44, OY = 44;
+  const W = 540, H = 308;
+  const CW = W / COLS, CH = H / ROWS;
+
+  const MAP = [
+    [1,1,1,1,1,1,1,1,1],
+    [1,0,0,0,0,0,0,0,1],
+    [1,0,0,1,0,0,0,0,1],
+    [1,0,0,0,0,0,1,0,1],
+    [1,0,0,0,0,0,0,0,1],
+    [1,0,0,0,0,0,0,0,1],
+    [1,1,1,1,1,1,1,1,1],
+  ];
+
+  // Player and ray: direction chosen so intersections fall far from corners
+  const PX = 1.5, PY = 4.5;
+  const DX = 0.6, DY = -0.8; // already unit length (0.36+0.64=1)
+
+  function sv(cx, cy) { return { x: OX + cx * CW, y: OY + cy * CH }; }
+
+  function run_dda() {
+    const steps = [];
+    let map_x = Math.floor(PX), map_y = Math.floor(PY);
+    const delta_x = Math.abs(1 / DX), delta_y = Math.abs(1 / DY);
+    const step_x = DX > 0 ? 1 : -1, step_y = DY > 0 ? 1 : -1;
+    let side_x = DX > 0 ? (Math.floor(PX)+1-PX)*delta_x : (PX-Math.floor(PX))*delta_x;
+    let side_y = DY > 0 ? (Math.floor(PY)+1-PY)*delta_y : (PY-Math.floor(PY))*delta_y;
+
+    for (let i = 0; i < 20; i++) {
+      let side;
+      if (side_x < side_y) {
+        side_x += delta_x; map_x += step_x; side = 0;
+      } else {
+        side_y += delta_y; map_y += step_y; side = 1;
+      }
+      const dist = side === 0
+        ? (map_x - PX + (1 - step_x) / 2) / DX
+        : (map_y - PY + (1 - step_y) / 2) / DY;
+      steps.push({ map_x, map_y, hx: PX + DX*dist, hy: PY + DY*dist, side, hit: MAP[map_y][map_x] === 1 });
+      if (MAP[map_y][map_x] === 1) break;
+    }
+    return steps;
+  }
+
+  const steps = run_dda();
+  let cur = 0;
+
+  const dark = () => window.matchMedia('(prefers-color-scheme: dark)').matches;
+  const C = {
+    wall:    () => dark() ? '#444240' : '#c8c6bc',
+    visited: () => dark() ? '#1a2836' : '#dceef9',
+    hitCell: () => dark() ? '#3a1a0a' : '#faecea',
+    grid:    () => dark() ? '#353533' : '#d3d1c7',
+    ray:  '#378ADD',
+    crossX: '#1D9E75',
+    crossY: '#D4537E',
+    wall_stroke: '#D85A30',
+    player: '#EF9F27',
+    txt:  () => dark() ? '#9e9c90' : '#5f5e5a',
+  };
+
+  function el(tag, attrs, text) {
+    const e = document.createElementNS('http://www.w3.org/2000/svg', tag);
+    for (const [k,v] of Object.entries(attrs)) e.setAttribute(k, v);
+    if (text !== undefined) e.textContent = text;
+    return e;
+  }
+
+  function clear(id) { const l = document.getElementById(id); while(l.firstChild) l.removeChild(l.firstChild); }
+
+  function render() {
+    ['grid-layer','hit-layer','cross-layer','ray-layer','player-layer','legend-layer'].forEach(clear);
+    const gL = document.getElementById('grid-layer');
+    const hL = document.getElementById('hit-layer');
+    const cL = document.getElementById('cross-layer');
+    const rL = document.getElementById('ray-layer');
+    const pL = document.getElementById('player-layer');
+    const lL = document.getElementById('legend-layer');
+
+    // Grid cells
+    for (let r = 0; r < ROWS; r++) {
+      for (let c = 0; c < COLS; c++) {
+        const {x,y} = sv(c,r);
+        gL.appendChild(el('rect', {
+          x: x+0.5, y: y+0.5, width: CW-1, height: CH-1, rx: 2,
+          fill: MAP[r][c] === 1 ? C.wall() : 'none',
+          stroke: C.grid(), 'stroke-width': '0.5'
+        }));
+      }
+    }
+
+    // Visited cells + step numbers
+    for (let i = 0; i < cur; i++) {
+      const s = steps[i];
+      const {x,y} = sv(s.map_x, s.map_y);
+      const isLast = i === cur-1;
+      hL.appendChild(el('rect', {
+        x: x+0.5, y: y+0.5, width: CW-1, height: CH-1, rx: 3,
+        fill: (isLast && s.hit) ? C.hitCell() : C.visited(),
+        stroke: (isLast && s.hit) ? C.wall_stroke : C.ray,
+        'stroke-width': (isLast && s.hit) ? '1.5' : '1'
+      }));
+      hL.appendChild(el('text', {
+        x: x + CW/2, y: y + CH/2,
+        'text-anchor': 'middle', 'dominant-baseline': 'central',
+        'font-family': 'var(--font-mono)', 'font-size': '12', 'font-weight': '600',
+        fill: (isLast && s.hit) ? C.wall_stroke : C.ray
+      }, String(i+1)));
+    }
+
+    // Ray line
+    const px = OX + PX * CW, py = OY + PY * CH;
+    if (cur > 0) {
+      const s = steps[cur-1];
+      const hx = OX + s.hx * CW, hy = OY + s.hy * CH;
+      rL.appendChild(el('line', {
+        x1: px, y1: py, x2: hx, y2: hy,
+        stroke: C.ray, 'stroke-width': '2', 'marker-end': 'url(#arr)'
+      }));
+
+      // Intersection dot (color depends on axis)
+      const dotColor = s.side === 0 ? C.crossX : C.crossY;
+      rL.appendChild(el('circle', { cx: hx, cy: hy, r: '5', fill: dotColor }));
+
+      // Dashed guide line from intersection to crossed boundary
+      const gx = s.side === 0 ? hx : (OX + s.map_x * CW + (s.map_x > Math.floor(PX) ? 0 : CW));
+      const gy = s.side === 1 ? hy : (OY + s.map_y * CH + (s.map_y > Math.floor(PY) ? 0 : CH));
+    } else {
+      rL.appendChild(el('line', {
+        x1: px, y1: py,
+        x2: px + DX * 0.8 * CW, y2: py + DY * 0.8 * CH,
+        stroke: C.ray, 'stroke-width': '1.5', 'stroke-dasharray': '4 3',
+        'marker-end': 'url(#arr)', opacity: '0.45'
+      }));
+    }
+
+    // Previous intersection dots (dimmed)
+    for (let i = 0; i < cur-1; i++) {
+      const s = steps[i];
+      const hx = OX + s.hx * CW, hy = OY + s.hy * CH;
+      cL.appendChild(el('circle', {
+        cx: hx, cy: hy, r: '3.5',
+        fill: s.side === 0 ? C.crossX : C.crossY, opacity: '0.4'
+      }));
+    }
+
+    // Player dot
+    pL.appendChild(el('circle', { cx: px, cy: py, r: '7', fill: C.player }));
+    pL.appendChild(el('text', {
+      x: px, y: py - 13, 'text-anchor': 'middle',
+      'font-family': 'var(--font-sans)', 'font-size': '11', fill: C.player
+    }, 'player'));
+
+    // Legend (right of grid)
+    const lx = OX + W + 14;
+    [
+      { color: C.ray,        label: 'ray' },
+      { color: C.crossX,     label: 'X boundary' },
+      { color: C.crossY,     label: 'Y boundary' },
+      { color: C.wall_stroke,label: 'wall hit' },
+    ].forEach(({color, label}, i) => {
+      const cy = OY + 20 + i * 22;
+      lL.appendChild(el('circle', { cx: lx+6, cy, r: '5', fill: color }));
+      lL.appendChild(el('text', {
+        x: lx+16, y: cy, 'dominant-baseline': 'central',
+        'font-family': 'var(--font-sans)', 'font-size': '11', fill: C.txt()
+      }, label));
+    });
+
+    // Step counter
+    document.getElementById('step-label').textContent = `Step ${cur} / ${steps.length}`;
+
+    // Info line
+    let info = '';
+    if (cur === 0) {
+      info = 'Initial state. Press Next to start tracing.';
+    } else {
+      const s = steps[cur-1];
+      const axis = s.side === 0 ? 'X' : 'Y';
+      const why  = s.side === 0 ? 'side_x < side_y' : 'side_y <= side_x';
+      if (s.hit) {
+        info = `Step ${cur}: ${why}  ->  cross ${axis} boundary  ->  cell [${s.map_x},${s.map_y}] = WALL. Stop.`;
+      } else {
+        info = `Step ${cur}: ${why}  ->  cross ${axis} boundary  ->  cell [${s.map_x},${s.map_y}] empty, continue.`;
+      }
+    }
+    const infoEl = document.getElementById('dda-info');
+    infoEl.textContent = info;
+    const isHit = cur > 0 && steps[cur-1].hit;
+    infoEl.style.color = isHit ? C.wall_stroke : (cur > 0 ? (steps[cur-1].side===0 ? C.crossX : C.crossY) : C.txt());
+  }
+
+  document.getElementById('btn-next').onclick  = () => { if (cur < steps.length) { cur++; render(); } };
+  document.getElementById('btn-prev').onclick  = () => { if (cur > 0) { cur--; render(); } };
+  document.getElementById('btn-reset').onclick = () => { cur = 0; render(); };
+
+  render();
+})();
+</script>
