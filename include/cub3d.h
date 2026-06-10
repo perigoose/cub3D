@@ -30,15 +30,15 @@
 /* ************** */
 
 // Window size
-# define HEIGHT 700
-# define WIDTH 1000
+# define HEIGHT 1000
+# define WIDTH 1600
 
 // Camera plane half-length (~66 deg FOV)
 # define PLANE_LEN 0.66
 
 // Speed
-# define MOVE_SPEED 0.05
-# define ROT_SPEED 0.03
+# define MOVE_SPEED 0.08
+# define ROT_SPEED 0.1
 # define MOUSE_SENS 0.0015
 
 // Minimap
