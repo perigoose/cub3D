@@ -12,7 +12,7 @@
 
 #include "cub3d.h"
 
-// Perpendicular distance: avoids fisheye distortion.
+// Set perpendicular distance to avoid fisheye distortion.
 static void	set_perp_dist(t_ray *ray)
 {
 	if (ray->side == 0)
@@ -33,7 +33,7 @@ static void	set_column(t_ray *ray)
 		ray->end = HEIGHT - 1;
 }
 
-// Full pipeline for one screen column.
+// Full pipeline for 1 screen column (x).
 void	cast_ray(t_cub *cub, int x)
 {
 	t_ray	ray;

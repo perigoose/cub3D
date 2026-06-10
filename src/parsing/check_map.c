@@ -49,7 +49,7 @@ static int	is_void(char **map, int x, int y)
 	return (0);
 }
 
-// Closed iff every floor cell ('0') has non-void neighbors on all 4 sides
+// Closed iff every floor cell ('0') has non-void neighbors on all 4 sides.
 static int	is_map_closed(char **map)
 {
 	int	x;

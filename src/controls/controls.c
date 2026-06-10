@@ -59,9 +59,7 @@ int	on_keyup(int keycode, t_cub *cub)
 	return (0);
 }
 
-// Rotates by horizontal offset from window center, then recenters the
-// cursor so it never escapes the window. The recenter fires another motion
-// event with dx=0, which is a harmless no-op (no infinite loop).
+// Rotates by horizontal offset from window center, then recenters the cursor.
 int	on_mouse(int x, int y, t_cub *cub)
 {
 	int	mouse_offset;

@@ -23,7 +23,7 @@ void	set_wall_x(t_ray *ray, t_player *p)
 }
 
 // Picks the wall texture from hit side + ray direction.
-int	pick_texture(t_ray *ray)
+static int	pick_texture(t_ray *ray)
 {
 	if (ray->side == 0)
 	{
