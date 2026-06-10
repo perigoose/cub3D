@@ -36,8 +36,8 @@
 // Event codes
 # define EV_KEYDOWN 2
 # define EV_KEYUP 3
-# define EV_DESTROY 17
 # define EV_MOUSEMOVE 6
+# define EV_DESTROY 17
 # ifdef __APPLE__
 #  define MASK_KEYDOWN 0
 #  define MASK_KEYUP 0
@@ -120,15 +120,15 @@ typedef struct s_ray
 {
 	double	dir_x;		// ray direction (per column)
 	double	dir_y;
-	int		map_x;		// current grid cell during DDA
+	int		map_x;		// current grid cell (during DDA)
 	int		map_y;
-	double	delta_x;	// dist to cross one full cell on x
-	double	delta_y;	// dist to cross one full cell on y
-	double	side_x;		// running dist to next x-side
-	double	side_y;		// running dist to next y-side
+	double	delta_x;	// dist to cross one full cell on x/y
+	double	delta_y;
+	double	side_x;		// running dist to next x/y side
+	double	side_y;
 	int		step_x;		// -1 or +1: grid walk direction
 	int		step_y;
-	int		side;		// 0 = hit on x-side (WE/EA), 1 = y-side (NO/SO)
+	int		side;		// 0 = hit on x side (WE/EA), 1 = y side (NO/SO)
 	double	perp_dist;	// perpendicular wall distance (anti-fisheye)
 	double	wall_x;		// fractional hit pos along the wall face [0,1)
 	int		line_h;		// projected wall height

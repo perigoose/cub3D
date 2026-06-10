@@ -16,9 +16,45 @@ endif
 SRC_DIR := src
 OBJ_DIR := obj
 
-# TODO: Update before evaluation
+DIRS :=	controls \
+		engine \
+		parsing \
+		setup \
+		utils
+
+CONTROLS_FILES :=	controls.c \
+					move.c
+
+ENGINE_FILES :=	dda.c \
+				minimap.c \
+				raycast.c \
+				render.c \
+				texturing.c
+
+PARSING_FILES :=	check_lines.c \
+					check_map.c \
+					parse_colors.c \
+					parse_file.c \
+					parse_map.c \
+					parse_textures.c \
+					read_file.c
+
+SETUP_FILES :=	game_close.c \
+				game_init.c \
+				load_textures.c \
+				player_init.c
+
+UTILS_FILES :=	errors.c \
+				free.c \
+				is_id.c
+
 # Sources
-SRCS := $(shell find $(SRC_DIR) -type f -name '*.c')
+SRCS :=	$(SRC_DIR)/main.c \
+		$(addprefix $(SRC_DIR)/controls/, $(CONTROLS_FILES)) \
+		$(addprefix $(SRC_DIR)/engine/, $(ENGINE_FILES)) \
+		$(addprefix $(SRC_DIR)/parsing/, $(PARSING_FILES)) \
+		$(addprefix $(SRC_DIR)/setup/, $(SETUP_FILES)) \
+		$(addprefix $(SRC_DIR)/utils/, $(UTILS_FILES))
 
 # Build artifacts
 OBJS := $(SRCS:$(SRC_DIR)/%.c=$(OBJ_DIR)/%.o)
@@ -70,9 +106,11 @@ $(OBJ_DIR)/%.o: $(SRC_DIR)/%.c
 	@mkdir -p $(dir $@)
 	$(CC) $(CFLAGS) $(INCLUDES) -MMD -MP -c $< -o $@
 
-$(LIBFT):
+$(LIBFT): FORCE
 	@printf "\033[1;33mMake libft\033[m\n"
 	$(MAKE) -C $(LIBFT_DIR) $(if $(DEBUG),DEBUG=1) --silent
+
+FORCE:
 
 $(MLX):
 	@printf "\033[1;33mMake minilibx\033[m\n"
@@ -103,4 +141,4 @@ redebug: fclean debug
 
 -include $(DEPS)
 
-.PHONY:	all debug clean fclean re redebug $(LIBFT)
+.PHONY:	all debug clean fclean re redebug FORCE

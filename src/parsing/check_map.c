@@ -30,14 +30,14 @@ static int	locate_player(char **map, int *px, int *py)
 
 static int	is_void(char **map, int x, int y)
 {
-	if (x < 0 || y < 0)
+	if (x < 0 || y < 0 || !map[y] || x >= (int)ft_strlen(map[y]))
 		return (1);
-	if (!map[y] || x >= (int)ft_strlen(map[y]))
+	if (map[y][x] == ' ')
 		return (1);
-	return (map[y][x] == ' ');
+	return (0);
 }
 
-// Closed iff every floor cell ('0') has non-void neighbors on all 4 sides
+// Closed iff every floor cell ('0') has non-void neighbors on all 4 sides.
 static int	is_map_closed(char **map)
 {
 	int	x;

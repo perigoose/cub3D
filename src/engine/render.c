@@ -17,12 +17,14 @@ static int	rgb_to_int(const int rgb[3])
 	return (rgb[0] << 16 | rgb[1] << 8 | rgb[2]);
 }
 
-static int	state_changed(t_cub *cub)
+static int	has_state_changed(t_cub *cub)
 {
-	t_keys	*k;
-
-	k = &cub->keys;
-	return (k->w || k->s || k->a || k->d || k->left || k->right
+	return (cub->keys.w
+		|| cub->keys.s
+		|| cub->keys.a
+		|| cub->keys.d
+		|| cub->keys.left
+		|| cub->keys.right
 		|| cub->need_redraw);
 }
 
@@ -51,7 +53,7 @@ int	render_frame(t_cub *cub)
 {
 	int	x;
 
-	if (!state_changed(cub))
+	if (!has_state_changed(cub))
 		return (0);
 	update_player(cub);
 	draw_background(cub);

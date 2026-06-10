@@ -29,7 +29,7 @@ void	game_init(t_cub *cub)
 	cub->frame.pixbuf = mlx_get_data_addr(cub->frame.ptr,
 			&cub->frame.bpp, &cub->frame.line_len, &cub->frame.endian);
 	if (!load_textures(cub))
-		game_close(cub, 1);
+		mlx_failure(cub, "Textures: invalid .xpm file");
 	cub->need_redraw = 1;
 }
 

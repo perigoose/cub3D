@@ -55,8 +55,6 @@ static int	validate_map_block(char **lines, int start, int end)
 {
 	while (start < end)
 	{
-		if (is_blank_line(lines[start]))
-			return (error("Map: empty line inside map"));
 		if (ft_strchr(lines[start], '\t'))
 			return (error("Map: tabs not allowed in maps (use spaces)"));
 		if (!is_map_row(lines[start]))
@@ -70,15 +68,23 @@ int	parse_map(t_cub *cub, char **lines)
 {
 	int	start;
 	int	end;
+	int	i;
 
 	start = 0;
 	while (lines[start] && !is_map_row(lines[start]))
 		start++;
 	if (!lines[start])
 		return (error("Map: no map found"));
-	end = (int)ft_arrlen(lines);
-	while (end > start && is_blank_line(lines[end - 1]))
-		end--;
+	end = start;
+	while (lines[end] && !is_blank_line(lines[end]))
+		end++;
+	i = end;
+	while (lines[i] && is_blank_line(lines[i]))
+		i++;
+	if (lines[i] && is_map_row(lines[i]))
+		return (error("Map: empty line inside map"));
+	if (lines[i])
+		return (error("Map: map must be the last element of the file"));
 	if (!validate_map_block(lines, start, end))
 		return (0);
 	return (copy_map(cub, lines, start, end));

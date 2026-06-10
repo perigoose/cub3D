@@ -2,16 +2,14 @@
 
 // Per-axis collision: commit each axis only if its target cell is floor.
 // Sliding along walls comes for free (one axis can move if the other can't).
-static void	try_move(t_cub *cub, double nx, double ny)
+static void	try_move(t_cub *cub, double new_x, double new_y)
 {
-	if (cub->map[(int)cub->player.y][(int)nx] == '0')
-		cub->player.x = nx;
-	if (cub->map[(int)ny][(int)cub->player.x] == '0')
-		cub->player.y = ny;
+	if (cub->map[(int)cub->player.y][(int)new_x] == '0')
+		cub->player.x = new_x;
+	if (cub->map[(int)new_y][(int)cub->player.x] == '0')
+		cub->player.y = new_y;
 }
 
-// Accumulates a move vector: WS = forward/back (along dir),
-// AD = strafe (perpendicular to dir).
 static void	accum_move(t_keys *k, t_player *p, double *dx, double *dy)
 {
 	if (k->w)
@@ -36,33 +34,31 @@ static void	accum_move(t_keys *k, t_player *p, double *dx, double *dy)
 	}
 }
 
-// Rotates dir and plane by angle `a` (2D rotation matrix).
-void	rotate(t_player *p, double a)
+// Rotates dir and plane by an angle (2D rotation matrix).
+void	rotate(t_player *p, double angle)
 {
-	double	old_dx;
-	double	old_px;
+	double	old_dir_x;
+	double	old_plane_x;
 
-	old_dx = p->dir_x;
-	p->dir_x = p->dir_x * cos(a) - p->dir_y * sin(a);
-	p->dir_y = old_dx * sin(a) + p->dir_y * cos(a);
-	old_px = p->plane_x;
-	p->plane_x = p->plane_x * cos(a) - p->plane_y * sin(a);
-	p->plane_y = old_px * sin(a) + p->plane_y * cos(a);
+	old_dir_x = p->dir_x;
+	p->dir_x = p->dir_x * cos(angle) - p->dir_y * sin(angle);
+	p->dir_y = old_dir_x * sin(angle) + p->dir_y * cos(angle);
+	old_plane_x = p->plane_x;
+	p->plane_x = p->plane_x * cos(angle) - p->plane_y * sin(angle);
+	p->plane_y = old_plane_x * sin(angle) + p->plane_y * cos(angle);
 }
 
 void	update_player(t_cub *cub)
 {
-	t_player	*p;
 	double		dx;
 	double		dy;
 
-	p = &cub->player;
 	dx = 0;
 	dy = 0;
-	accum_move(&cub->keys, p, &dx, &dy);
-	try_move(cub, p->x + dx, p->y + dy);
+	accum_move(&cub->keys, &cub->player, &dx, &dy);
+	try_move(cub, cub->player.x + dx, cub->player.y + dy);
 	if (cub->keys.left)
-		rotate(p, -ROT_SPEED);
+		rotate(&cub->player, -ROT_SPEED);
 	if (cub->keys.right)
-		rotate(p, ROT_SPEED);
+		rotate(&cub->player, ROT_SPEED);
 }
