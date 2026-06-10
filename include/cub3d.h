@@ -48,8 +48,8 @@
 // Event codes
 # define EV_KEYDOWN 2
 # define EV_KEYUP 3
-# define EV_DESTROY 17
 # define EV_MOUSEMOVE 6
+# define EV_DESTROY 17
 # ifdef __APPLE__
 #  define MASK_KEYDOWN 0
 #  define MASK_KEYUP 0

@@ -13,7 +13,6 @@
 #include "cub3d.h"
 
 // TODO: remove before evaluation
-
 #ifdef __APPLE__
 # define MOUSE_MOVE(cub, x, y) mlx_mouse_move((cub)->win, (x), (y))
 #elif __linux__
@@ -65,15 +64,15 @@ int	on_keyup(int keycode, t_cub *cub)
 // event with dx=0, which is a harmless no-op (no infinite loop).
 int	on_mouse(int x, int y, t_cub *cub)
 {
-	int	dx;
+	int	mouse_offset;
 
 	(void)y;
 	if (!cub->mouse_on)
 		return (0);
-	dx = x - WIDTH / 2;
-	if (dx != 0)
+	mouse_offset = x - WIDTH / 2;
+	if (mouse_offset != 0)
 	{
-		rotate(&cub->player, dx * MOUSE_SENS);
+		rotate(&cub->player, mouse_offset * MOUSE_SENS);
 		cub->need_redraw = 1;
 		MOUSE_MOVE(cub, WIDTH / 2, HEIGHT / 2);
 	}

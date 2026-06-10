@@ -12,14 +12,6 @@
 
 #include "cub3d.h"
 
-// Bounds-checked write: the minimap can reach window edges.
-static void	minimap_pixel(t_cub *cub, int x, int y, int color)
-{
-	if (x < 0 || y < 0 || x >= WIDTH || y >= HEIGHT)
-		return ;
-	put_pixel(&cub->frame, x, y, color);
-}
-
 // Anchors the minimap to the bottom-right corner.
 static void	set_minimap_origin(t_cub *cub)
 {
@@ -40,6 +32,14 @@ static void	set_minimap_origin(t_cub *cub)
 	}
 	cub->minimap_x = WIDTH - cols * MINIMAP_TILE - MINIMAP_MARGIN;
 	cub->minimap_y = HEIGHT - rows * MINIMAP_TILE - MINIMAP_MARGIN;
+}
+
+// Bounds-checked write: the minimap can reach window edges.
+static void	minimap_pixel(t_cub *cub, int x, int y, int color)
+{
+	if (x < 0 || y < 0 || x >= WIDTH || y >= HEIGHT)
+		return ;
+	put_pixel(&cub->frame, x, y, color);
 }
 
 static void	draw_tile(t_cub *cub, int cx, int cy, int color)
@@ -81,17 +81,19 @@ void	draw_minimap(t_cub *cub)
 	int	y;
 
 	set_minimap_origin(cub);
-	y = -1;
-	while (cub->map[++y])
+	y = 0;
+	while (cub->map[y])
 	{
-		x = -1;
-		while (cub->map[y][++x])
+		x = 0;
+		while (cub->map[y][x])
 		{
 			if (cub->map[y][x] == '1')
 				draw_tile(cub, x, y, 0xFFFFFF);
 			else if (cub->map[y][x] == '0')
 				draw_tile(cub, x, y, 0x444444);
+			x++;
 		}
+		y++;
 	}
 	draw_player(cub);
 }
