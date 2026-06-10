@@ -1,21 +1,5 @@
 #include "cub3d.h"
 
-// TODO: remove before evaluation
-#ifdef __APPLE__
-static void	destroy_display(void *mlx)
-{
-	(void)mlx;
-}
-#elif __linux__
-static void	destroy_display(void *mlx)
-{
-	mlx_destroy_display(mlx);
-	free(mlx);
-}
-#else
-# error "Unsupported OS"
-#endif
-
 static void	mlx_cleanup(t_cub *cub)
 {
 	int	i;
@@ -32,7 +16,10 @@ static void	mlx_cleanup(t_cub *cub)
 	if (cub->win)
 		mlx_destroy_window(cub->mlx, cub->win);
 	if (cub->mlx)
-		destroy_display(cub->mlx);
+	{
+		mlx_destroy_display(cub->mlx);
+		free(cub->mlx);
+	}
 }
 
 int	game_close(t_cub *cub, int status)
