@@ -1,5 +1,3 @@
-*This project has been created as part of the 42 curriculum by csimonne & perigoose.*
-
 # cub3D
 
 ## Description
@@ -138,7 +136,3 @@ Input hooks only set flags; `update_player` reads them each frame. Collision is 
 
 - [Lodev](https://lodev.org/cgtutor/raycasting.html)
 - [Comment DOOM et Wolfenstein affichaient leurs graphismes](https://zestedesavoir.com/articles/153/comment-doom-et-wolfenstein-affichaient-leurs-graphismes/)
-
-### AI
-
-A LLM chatbot was used as a mentor to discuss design (project architecture, minilibx setup, engine implementation) and help us implement best practices.
