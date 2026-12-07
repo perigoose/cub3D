@@ -24,7 +24,7 @@ make
 ./cub3D <path/to/scene.cub>
 ```
 
-### Controls:
+### Controls
 
 - `W/S/A/D` move
 - `Left/Right` rotate
@@ -35,12 +35,14 @@ make
 ### Scene file
 
 A scene file must have:
+
 - a `.cub` extension
 - 4 wall textures (`NO/SO/WE/EA` + path to an `.xpm` file)
 - 2 colors for the floor (`F`) and ceiling (`C`) listed as `R,G,B` (range 0-255)
 - A map (`1` = wall, `0` = empty space, `N/S/W/E` = player spawn + orientation, `space` = off-map void)
 
 Note that:
+
 - Except for the map, elements can be specified in any order, with or without line breaks
 - Except for the map, element identifiers must start at the beginning of the line
 - The map cannot contain empty lines
@@ -118,7 +120,7 @@ Input hooks only set flags; `update_player` reads them each frame. Collision is 
 
 ### Conventions
 
-- Grid coordinates: x = column, y = row, accessed as map[y][x]
+- Grid coordinates: x = column, y = row, accessed as `map[y][x]`
 - `t_cub` holds all game state
 - `t_img` is reused for the frame and textures
 
