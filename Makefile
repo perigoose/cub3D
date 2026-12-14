@@ -10,11 +10,11 @@ UNAME := $(shell uname)
 ifeq ($(UNAME),Linux)
 	MLX_DIR := minilibx-linux
 	MLX := $(MLX_DIR)/libmlx.a
-	MLX_LIBS := -lmlx -lXext -lX11 -lz
+	MLX_LIBS := -lmlx -lXext -lX11
 else ifeq ($(UNAME),Darwin)
 	MLX_DIR := minilibx-macos
 	MLX := $(MLX_DIR)/libmlx.dylib
-	MLX_LIBS := -lmlx -lz -Wl,-rpath,@executable_path/$(MLX_DIR)
+	MLX_LIBS := -lmlx -Wl,-rpath,@executable_path/$(MLX_DIR)
 	MLX_POSTBUILD := install_name_tool -id @rpath/libmlx.dylib $(MLX)
 else
 	$(error Unsupported OS $(UNAME))
