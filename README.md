@@ -5,6 +5,8 @@
 `cub3D` is a first-person maze renderer built with raycasting, the technique behind Wolfenstein 3D.
 From a 2D grid map, it projects textured walls in real time, casting one ray per screen column with a DDA grid traversal to find the nearest wall.
 
+![Demo](docs/demo.webp)
+
 - *Compatibility: Linux & macOS*
 - *Language: C*
 - *Libraries:*
