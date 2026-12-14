@@ -71,7 +71,7 @@ clean:
 	@printf '  %-6s %s\n' RM '$(OBJ_DIR) $(NAME)'
 	$(Q)$(RM) -r $(OBJ_DIR) $(NAME)
 	$(if $(wildcard $(LIBFT_DIR)/Makefile),$(Q)$(MAKE) $(LIBFT_FLAGS) clean)
-	$(if $(wildcard $(MLX_DIR)/Makefile),$(Q)$(MAKE) -C $(MLX_DIR) --silent clean)
+	$(if $(wildcard $(MLX)),$(Q)$(MAKE) -C $(MLX_DIR) clean >/dev/null)
 
 -include $(DEPS)
 
