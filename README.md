@@ -5,23 +5,20 @@
 `cub3D` is a first-person maze renderer built with raycasting, the technique behind Wolfenstein 3D.
 From a 2D grid map, it projects textured walls in real time, casting one ray per screen column with a DDA grid traversal to find the nearest wall.
 
-- *Compatibility: Linux & MacOS*
+- *Compatibility: Linux & macOS*
 - *Language: C*
 - *Libraries:*
   - *42's graphics library [MiniLibX](https://github.com/42Paris/minilibx-linux)*
-  - *Our own `libft` (in-house C library)*
+  - *[libft](https://github.com/perigoose/libft), a libc reimplementation*
 
 ## Instructions
 
 ```sh
-# Download libraries
-git submodule update --init --recursive
-
 # Build
 make
 
 # Run with a valid scene file
-./cub3D <path/to/scene.cub>
+./cub3D scenes/working/subject.cub
 ```
 
 ### Controls
@@ -49,7 +46,7 @@ Note that:
 - The map must be the last element of the scene file
 - The map must be closed
 
-```sh
+```text
 NO ./textures/north.xpm
 SO ./textures/south.xpm
 WE ./textures/west.xpm
@@ -76,11 +73,11 @@ C 50,120,200
 ```sh
 .
 ├── include/
-├── libft/          # In-house C library
+├── libft/          # libc reimplementation
 ├── Makefile
 ├── scenes/         # Example scenes (.cub)
 ├── minilibx-linux/ # 42's graphics library (Linux variant)
-├── minilibx-macos/ # 42's graphics library (MacOS variant)
+├── minilibx-macos/ # 42's graphics library (macOS variant)
 ├── README.md
 ├── src/
 │   ├── controls/   # Input: keyboard/mouse hooks, movement + collision
@@ -94,11 +91,12 @@ C 50,120,200
 
 ### Parsing pipeline (`parse_file`)
 
-1. `read_file`       single open, GNL into a linked list, then a char** of lines.
-2. `parse_textures`  collect NO/SO/WE/EA paths; reject duplicates or missing ones.
-3. `parse_colors`    F and C as three channels, each in 0-255, overflow-safe.
-4. `parse_map`       find the map block, reject invalid chars / inner blank lines, then copy it into the grid.
-5. `verify_map`      exactly one spawn (extracted into the player, its cell reset to '0'), and the map must be closed (every floor cell has a non-void neighbor on all 4 sides).
+1. `read_file`        Single open, GNL into a linked list, then a char** of lines.
+2. `check_lines`      Reject any line that is not blank, an element or a map row.
+3. `parse_textures`   Collect NO/SO/WE/EA paths; reject duplicates or missing ones.
+4. `parse_colors`     F and C as three channels, each in 0-255, overflow-safe.
+5. `parse_map`        Find the map block, reject invalid chars / inner blank lines, then copy it into the grid.
+6. `check_map`        Exactly one spawn (extracted into the player, its cell reset to '0'), and the map must be closed (every floor cell has a non-void neighbor on all 4 sides).
 
 ### Frame pipeline (`render_frame`)
 
@@ -106,12 +104,12 @@ Drawn only when the player state changed (dirty flag). Then:
 
 1. Fill ceiling (top half) and floor (bottom half).
 2. `cast_ray` per screen column x:
-   - `init_ray`      camera_x in [-1, 1]; ray = dir + plane * camera_x; delta dists.
-   - `run_dda`       walk the grid border to border until a '1' is hit; record side.
-   - `set_perp_dist` distance to the camera plane (side_dist - delta), not Euclidean.
-   - `set_wall_x`    fractional position where the ray meets the wall face.
-   - `set_column`    wall height = HEIGHT / perp_dist, clamped to the screen.
-   - `draw_column`   pick the face texture from side + ray sign, sample top to bottom.
+   - `init_ray`         Camera_x in [-1, 1]; ray = dir + plane * camera_x; delta dists.
+   - `run_dda`          Walk the grid border to border until a '1' is hit; record side.
+   - `set_perp_dist`    Distance to the camera plane (side_dist - delta), not Euclidean.
+   - `set_wall_x`       Fractional position where the ray meets the wall face.
+   - `set_column`       Wall height = HEIGHT / perp_dist, clamped to the screen.
+   - `draw_column`      Pick the face texture from side + ray sign, sample top to bottom.
 3. Draw the minimap, then blit the frame in a single call.
 
 ### Movement
@@ -121,8 +119,8 @@ Input hooks only set flags; `update_player` reads them each frame. Collision is 
 ### Conventions
 
 - Grid coordinates: x = column, y = row, accessed as `map[y][x]`
-- `t_cub` holds all game state
-- `t_img` is reused for the frame and textures
+- `cub_t` holds all game state
+- `img_t` is reused for the frame and textures
 
 </details>
 
