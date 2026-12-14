@@ -2,13 +2,17 @@
 #include "libft.h"
 
 int main(int argc, char** argv) {
-    t_cub cub;
+    cub_t cub;
 
-    if (argc != 2)
-        return (error("Usage: ./cub3D <path/to/scene.cub>"), 1);
-    ft_bzero(&cub, sizeof(t_cub));
-    if (!parse_file(&cub, argv[1]))
-        return (free_cub(&cub), 1);
+    if (argc != 2) {
+        error("Usage: ./cub3D <path/to/scene.cub>");
+        return 1;
+    }
+    ft_bzero(&cub, sizeof(cub_t));
+    if (!parse_file(&cub, argv[1])) {
+        free_cub(&cub);
+        return 1;
+    }
     game_run(&cub);
     return 0;
 }

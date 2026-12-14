@@ -1,15 +1,22 @@
+#include <math.h>
+
 #include "cub3d.h"
+
+#define MOVE_SPEED 0.05
+#define ROT_SPEED 0.03
 
 // Per-axis collision: commit each axis only if its target cell is floor.
 // Sliding along walls comes for free (one axis can move if the other can't).
-static void try_move(t_cub* cub, double new_x, double new_y) {
-    if (cub->map[(int)cub->player.y][(int)new_x] == '0')
+static void try_move(cub_t* cub, double new_x, double new_y) {
+    if (cub->map[(int)cub->player.y][(int)new_x] == '0') {
         cub->player.x = new_x;
-    if (cub->map[(int)new_y][(int)cub->player.x] == '0')
+    }
+    if (cub->map[(int)new_y][(int)cub->player.x] == '0') {
         cub->player.y = new_y;
+    }
 }
 
-static void accum_move(t_keys* k, t_player* p, double* dx, double* dy) {
+static void accum_move(keys_t* k, player_t* p, double* dx, double* dy) {
     if (k->w) {
         *dx += p->dir_x * MOVE_SPEED;
         *dy += p->dir_y * MOVE_SPEED;
@@ -29,7 +36,7 @@ static void accum_move(t_keys* k, t_player* p, double* dx, double* dy) {
 }
 
 // Rotates dir and plane by an angle (2D rotation matrix).
-void rotate(t_player* p, double angle) {
+void rotate(player_t* p, double angle) {
     double old_dir_x;
     double old_plane_x;
 
@@ -41,7 +48,7 @@ void rotate(t_player* p, double angle) {
     p->plane_y = old_plane_x * sin(angle) + p->plane_y * cos(angle);
 }
 
-void update_player(t_cub* cub) {
+void update_player(cub_t* cub) {
     double dx;
     double dy;
 
@@ -49,8 +56,10 @@ void update_player(t_cub* cub) {
     dy = 0;
     accum_move(&cub->keys, &cub->player, &dx, &dy);
     try_move(cub, cub->player.x + dx, cub->player.y + dy);
-    if (cub->keys.left)
+    if (cub->keys.left) {
         rotate(&cub->player, -ROT_SPEED);
-    if (cub->keys.right)
+    }
+    if (cub->keys.right) {
         rotate(&cub->player, ROT_SPEED);
+    }
 }

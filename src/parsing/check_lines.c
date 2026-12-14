@@ -10,8 +10,9 @@ int check_lines(char** lines) {
 
     i = 0;
     while (lines[i]) {
-        if (!is_blank_line(lines[i]) && !is_map_row(lines[i]) && !is_element(lines[i]))
+        if (!is_blank_line(lines[i]) && !is_map_row(lines[i]) && !is_element(lines[i])) {
             return error("File: Unknown line in file");
+        }
         i++;
     }
     return 1;

@@ -1,4 +1,5 @@
 #include "cub3d.h"
+#include "libft.h"
 
 static int locate_player(char** map, int* px, int* py) {
     int x;
@@ -17,18 +18,22 @@ static int locate_player(char** map, int* px, int* py) {
             }
         }
     }
-    if (count == 0)
+    if (count == 0) {
         return error("Map: no player in map");
-    if (count > 1)
+    }
+    if (count > 1) {
         return error("Map: more than 1 player in map");
+    }
     return 1;
 }
 
 static int is_void(char** map, int x, int y) {
-    if (x < 0 || y < 0 || !map[y] || x >= (int)ft_strlen(map[y]))
+    if (x < 0 || y < 0 || !map[y] || x >= (int)ft_strlen(map[y])) {
         return 1;
-    if (map[y][x] == ' ')
+    }
+    if (map[y][x] == ' ') {
         return 1;
+    }
     return 0;
 }
 
@@ -42,8 +47,9 @@ static int is_map_closed(char** map) {
         x = 0;
         while (map[y][x]) {
             if (map[y][x] == '0' && (is_void(map, x, y - 1) || is_void(map, x, y + 1) ||
-                                     is_void(map, x - 1, y) || is_void(map, x + 1, y)))
+                                     is_void(map, x - 1, y) || is_void(map, x + 1, y))) {
                 return 0;
+            }
             x++;
         }
         y++;
@@ -51,17 +57,20 @@ static int is_map_closed(char** map) {
     return 1;
 }
 
-int check_map(t_cub* cub) {
+int check_map(cub_t* cub) {
     int x;
     int y;
 
-    if (ft_arrlen(cub->map) < 3)
+    if (ft_arrlen(cub->map) < 3) {
         return error("Map: map is too small (must be >= 3 lines)");
-    if (!locate_player(cub->map, &x, &y))
+    }
+    if (!locate_player(cub->map, &x, &y)) {
         return 0;
+    }
     set_player(&cub->player, x, y, cub->map[y][x]);
     cub->map[y][x] = '0';
-    if (!is_map_closed(cub->map))
+    if (!is_map_closed(cub->map)) {
         return error("Map: map is not closed");
+    }
     return 1;
 }

@@ -1,27 +1,30 @@
 #include "cub3d.h"
 
 // Set perpendicular distance to avoid fisheye distortion.
-static void set_perp_dist(t_ray* ray) {
-    if (ray->side == 0)
+static void set_perp_dist(ray_t* ray) {
+    if (ray->side == 0) {
         ray->perp_dist = ray->side_x - ray->delta_x;
-    else
+    } else {
         ray->perp_dist = ray->side_y - ray->delta_y;
+    }
 }
 
 // Projected wall height + clamped vertical draw bounds.
-static void set_column(t_ray* ray) {
+static void set_column(ray_t* ray) {
     ray->line_h = (int)(HEIGHT / ray->perp_dist);
     ray->start = -ray->line_h / 2 + HEIGHT / 2;
     ray->end = ray->line_h / 2 + HEIGHT / 2;
-    if (ray->start < 0)
+    if (ray->start < 0) {
         ray->start = 0;
-    if (ray->end >= HEIGHT)
+    }
+    if (ray->end >= HEIGHT) {
         ray->end = HEIGHT - 1;
+    }
 }
 
 // Full pipeline for 1 screen column (x).
-void cast_ray(t_cub* cub, int x) {
-    t_ray ray;
+void cast_ray(cub_t* cub, int x) {
+    ray_t ray;
 
     init_ray(&ray, &cub->player, x);
     run_dda(&ray, cub->map);

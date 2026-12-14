@@ -1,4 +1,7 @@
+#include <stdio.h>
+
 #include "cub3d.h"
+#include "libft.h"
 
 int error(char* message) {
     ft_putendl_fd("Error", 2);

@@ -1,7 +1,9 @@
+#include <math.h>
+
 #include "cub3d.h"
 
 // step = walk dir on grid; side = dist from player to first cell border.
-static void init_steps(t_ray* ray, t_player* p) {
+static void init_steps(ray_t* ray, player_t* p) {
     if (ray->dir_x < 0) {
         ray->step_x = -1;
         ray->side_x = (p->x - ray->map_x) * ray->delta_x;
@@ -20,7 +22,7 @@ static void init_steps(t_ray* ray, t_player* p) {
 
 // Sets ray direction + DDA step/delta for screen column x.
 // camera_x normalizes x so it fits on the plane.
-void init_ray(t_ray* ray, t_player* p, int x) {
+void init_ray(ray_t* ray, player_t* p, int x) {
     double camera_x;
 
     camera_x = 2.0 * x / WIDTH - 1.0;
@@ -35,7 +37,7 @@ void init_ray(t_ray* ray, t_player* p, int x) {
 
 // Advances the ray cell by cell, always crossing the nearest grid boundary.
 // Stops when a wall is hit, recording which axis (x or y) was crossed last.
-void run_dda(t_ray* ray, char** map) {
+void run_dda(ray_t* ray, char** map) {
     int hit;
 
     hit = 0;
@@ -49,7 +51,8 @@ void run_dda(t_ray* ray, char** map) {
             ray->map_y += ray->step_y;
             ray->side = 1;
         }
-        if (map[ray->map_y][ray->map_x] == '1')
+        if (map[ray->map_y][ray->map_x] == '1') {
             hit = 1;
+        }
     }
 }

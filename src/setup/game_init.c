@@ -1,11 +1,28 @@
 #include "cub3d.h"
+#include "mlx.h"
 
-static void mlx_failure(t_cub* cub, char* message) {
+#define EV_KEYDOWN 2
+#define EV_KEYUP 3
+#define EV_MOUSEMOVE 6
+#define EV_DESTROY 17
+#ifdef __APPLE__
+#define MASK_KEYDOWN 0
+#define MASK_KEYUP 0
+#define MASK_MOUSEMOVE 0
+#elif __linux__
+#define MASK_KEYDOWN 1
+#define MASK_KEYUP 2
+#define MASK_MOUSEMOVE 64
+#else
+#error "Unsupported OS"
+#endif
+
+static void mlx_failure(cub_t* cub, char* message) {
     error(message);
     game_close(cub, 1);
 }
 
-static void setup_hooks(t_cub* cub) {
+static void setup_hooks(cub_t* cub) {
     mlx_hook(cub->win, EV_KEYDOWN, MASK_KEYDOWN, on_keydown, cub);
     mlx_hook(cub->win, EV_KEYUP, MASK_KEYUP, on_keyup, cub);
     mlx_hook(cub->win, EV_MOUSEMOVE, MASK_MOUSEMOVE, on_mouse, cub);
@@ -13,24 +30,28 @@ static void setup_hooks(t_cub* cub) {
     mlx_loop_hook(cub->mlx, render_frame, cub);
 }
 
-void game_init(t_cub* cub) {
+void game_init(cub_t* cub) {
     cub->mlx = mlx_init();
-    if (!cub->mlx)
+    if (!cub->mlx) {
         mlx_failure(cub, "MLX: init failed");
+    }
     cub->win = mlx_new_window(cub->mlx, WIDTH, HEIGHT, "cub3D");
-    if (!cub->win)
+    if (!cub->win) {
         mlx_failure(cub, "MLX: window creation failed");
+    }
     cub->frame.ptr = mlx_new_image(cub->mlx, WIDTH, HEIGHT);
-    if (!cub->frame.ptr)
+    if (!cub->frame.ptr) {
         mlx_failure(cub, "MLX: image creation failed");
+    }
     cub->frame.pixbuf = mlx_get_data_addr(cub->frame.ptr, &cub->frame.bpp, &cub->frame.line_len,
                                           &cub->frame.endian);
-    if (!load_textures(cub))
+    if (!load_textures(cub)) {
         mlx_failure(cub, "Textures: invalid .xpm file");
+    }
     cub->need_redraw = 1;
 }
 
-void game_run(t_cub* cub) {
+void game_run(cub_t* cub) {
     game_init(cub);
     setup_hooks(cub);
     mlx_loop(cub->mlx);
