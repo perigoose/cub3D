@@ -18,6 +18,7 @@ jobs:
         run: make
       - name: Test invalid scenes
         run: |
+          shopt -s dotglob
           for f in scenes/errors/*/*; do
             if msg=$(./cub3D "$f" 2>&1); then
               echo "::error::Invalid scene $f was accepted"
