@@ -61,9 +61,10 @@ $(LIBFT_DIR)/Makefile $(MLX_DIR)/Makefile:
 	@printf '  %-6s %s\n' GIT $(@D)
 	$(Q)git submodule update --init --quiet $(@D)
 
+# MiniLibX is noisy: build it quietly, rerun verbosely only if it fails
 $(MLX): $(MLX_DIR)/Makefile
 	@printf '  %-6s %s\n' MAKE $(MLX_DIR)
-	$(Q)$(MAKE) -C $(MLX_DIR) --silent
+	$(Q)$(MAKE) -C $(MLX_DIR) >/dev/null 2>&1 || $(MAKE) -C $(MLX_DIR)
 	$(Q)$(MLX_POSTBUILD)
 
 clean:
