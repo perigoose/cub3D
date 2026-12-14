@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          submodules: true
+      - name: Install dependencies
+        run: sudo apt-get update && sudo apt-get install -y libx11-dev libxext-dev
+      - name: Build
+        run: make
+      - name: Test invalid scenes
+        run: |
+          for f in scenes/errors/*/*; do
+            if ./cub3D "$f" 2>/dev/null; then
+              echo "::error::Invalid scene $f was accepted"
+              fail=1
+            fi
+          done
+          exit "${fail:-0}"
