@@ -3,7 +3,7 @@ SO textures/south.xpm
 WE textures/west.xpm
 EA textures/east.xpm
 
-C 40,50,255
+C 40 50 255
 F 180,40,50
 
 11111
