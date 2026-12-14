@@ -1,7 +1,0 @@
--Iinclude
--Ilibft/include
--Iminilibx-linux
--Iminilibx-macos
--Wall
--Wextra
--Werror
